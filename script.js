@@ -39,28 +39,71 @@ document.addEventListener('DOMContentLoaded', () => {
         reveals.forEach(reveal => revealObserver.observe(reveal));
     }
 
-    // 3D Tilt Effect
-    const tiltCards = document.querySelectorAll('.metric-card, .calc-inputs-card, .calc-outputs-card, .profile-image-wrapper, .skill-item, .benefit-card, .testimonial-card, .case-study-card');
-    tiltCards.forEach(card => {
-        card.classList.add('tilt-card');
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
+    // 3D Tilt Effect (desktop hover pointers only; cached bounds + rAF throttled)
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (canHover) {
+        const tiltCards = document.querySelectorAll('.metric-card, .calc-inputs-card, .calc-outputs-card, .profile-image-wrapper, .skill-item, .benefit-card, .testimonial-card, .case-study-card');
+        tiltCards.forEach(card => {
+            card.classList.add('tilt-card');
+            let rect = null;
+            let tiltRafId = 0;
+            let lastX = 0;
+            let lastY = 0;
 
-            const rotateX = ((y - centerY) / centerY) * -5;
-            const rotateY = ((x - centerX) / centerX) * 5;
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
+            card.addEventListener('mouseenter', () => {
+                rect = card.getBoundingClientRect();
+                card.classList.add('is-tilting');
+            }, { passive: true });
 
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
-            card.style.transition = 'transform 0.5s ease';
-            setTimeout(() => card.style.transition = 'transform 0.1s ease', 500);
+            card.addEventListener('mousemove', (e) => {
+                lastX = e.clientX;
+                lastY = e.clientY;
+                if (tiltRafId) return;
+                tiltRafId = window.requestAnimationFrame(() => {
+                    tiltRafId = 0;
+                    if (!rect) rect = card.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const x = lastX - rect.left;
+                    const y = lastY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+                });
+            }, { passive: true });
+
+            card.addEventListener('mouseleave', () => {
+                if (tiltRafId) {
+                    window.cancelAnimationFrame(tiltRafId);
+                    tiltRafId = 0;
+                }
+                rect = null;
+                card.classList.remove('is-tilting');
+                card.style.transform = '';
+            }, { passive: true });
         });
-    });
+    }
+
+    // Pause off-screen ambient loop animations & background-tab orbs
+    const orbContainer = document.querySelector('.bg-glow-orb-container');
+    if (orbContainer) {
+        document.addEventListener('visibilitychange', () => {
+            orbContainer.classList.toggle('anim-paused', document.hidden);
+        });
+    }
+
+    const animPauseTargets = document.querySelectorAll(
+        '.hero, .marquee-container, .about, .mentorship-teaser, .ads-calculator-section, .experience, .reels-preview, .case-studies-hub, .metric-card, .calc-inputs-card, .calc-outputs-card, .benefit-card, .testimonial-card, .skill-item, .success-card'
+    );
+    if (animPauseTargets.length > 0 && 'IntersectionObserver' in window) {
+        const animPauseObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
+            });
+        }, { rootMargin: '120px 0px' });
+        animPauseTargets.forEach(el => animPauseObserver.observe(el));
+    }
 });
 
 // Theme toggle button setup
@@ -76,32 +119,65 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Dynamic Scroll Progress Bar Integration
+// Dynamic Scroll Progress Bar + Unified Passive Scroll Controller
 document.addEventListener('DOMContentLoaded', () => {
     const progressContainer = document.createElement('div');
     progressContainer.className = 'scroll-progress-container';
-    
+
     const progressBar = document.createElement('div');
     progressBar.className = 'scroll-progress-bar';
-    
+
     progressContainer.appendChild(progressBar);
     document.body.prepend(progressContainer);
 
-    window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrolled = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        progressBar.style.width = scrolled + '%';
-    });
-});
+    const navbar = document.getElementById('navbar');
+    const backToTopBtn = document.getElementById('backToTop');
+    const supportsScrollTimeline = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
 
-// Navigation scroll effect
-const navbar = document.getElementById('navbar');
-if (navbar) {
+    let docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+    let scrollTicking = false;
+    let resizeTicking = false;
+
+    const updateScrollUI = () => {
+        scrollTicking = false;
+        const scrollTop = window.scrollY;
+        if (!supportsScrollTimeline) {
+            const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+            progressBar.style.transform = `scaleX(${ratio})`;
+        }
+        if (navbar) {
+            navbar.classList.toggle('scrolled', scrollTop > 50);
+        }
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('visible', scrollTop > 400);
+        }
+    };
+
     window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
-}
+        if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(updateScrollUI);
+        }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        if (!resizeTicking) {
+            resizeTicking = true;
+            window.requestAnimationFrame(() => {
+                resizeTicking = false;
+                docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+                updateScrollUI();
+            });
+        }
+    }, { passive: true });
+
+    window.addEventListener('load', () => {
+        docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+        updateScrollUI();
+    }, { passive: true });
+
+    updateScrollUI();
+});
 
 // Mobile Menu Toggle
 function toggleMenu() {
@@ -993,18 +1069,10 @@ Contact: affanrunsads@gmail.com
     }
 
     // ==========================================================================
-    // Back to Top Smooth Scroll Visibility Controller
+    // Back to Top Smooth Scroll Visibility Controller (visibility handled in unified scroll loop)
     // ==========================================================================
     const backToTopBtn = document.getElementById('backToTop');
     if (backToTopBtn) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 400) {
-                backToTopBtn.classList.add('visible');
-            } else {
-                backToTopBtn.classList.remove('visible');
-            }
-        });
-
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({
                 top: 0,
@@ -1013,16 +1081,39 @@ Contact: affanrunsads@gmail.com
         });
     }
 
-    // Premium Mouse Tracer Highlights
-    document.querySelectorAll('.case-study-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
+    // Premium Mouse Tracer Highlights (cached bounds + rAF throttled)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.case-study-card').forEach(card => {
+            let rect = null;
+            let tracerRafId = 0;
+            let lastX = 0;
+            let lastY = 0;
+
+            card.addEventListener('mouseenter', () => {
+                rect = card.getBoundingClientRect();
+            }, { passive: true });
+
+            card.addEventListener('mousemove', (e) => {
+                lastX = e.clientX;
+                lastY = e.clientY;
+                if (tracerRafId) return;
+                tracerRafId = window.requestAnimationFrame(() => {
+                    tracerRafId = 0;
+                    if (!rect) rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${lastX - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${lastY - rect.top}px`);
+                });
+            }, { passive: true });
+
+            card.addEventListener('mouseleave', () => {
+                if (tracerRafId) {
+                    window.cancelAnimationFrame(tracerRafId);
+                    tracerRafId = 0;
+                }
+                rect = null;
+            }, { passive: true });
         });
-    });
+    }
 
     // ==========================================================================
     // Country Localization Engine (JULES)

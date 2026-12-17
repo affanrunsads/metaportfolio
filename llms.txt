@@ -1,0 +1,45 @@
+# Affan Runs Ads — Muhammad Affan Khan
+
+> Official portfolio, case studies, interactive ROAS simulator, mentorship program, and performance marketing blog of **Muhammad Affan Khan**, widely known online as **Affan Runs Ads** (`affanrunsads`, `Affan Meta Ads`).
+
+## Identity & Summary
+- **Full Name:** Muhammad Affan Khan
+- **Brand / Alias:** Affan Runs Ads, Affan Meta Ads, affanrunsads
+- **Role:** Meta Ads Specialist & Performance Marketer
+- **Primary Focus:** Full-funnel Meta Ads (Facebook & Instagram), Google Ads, creative testing frameworks, Pixel & Conversions API (CAPI) tracking, e-commerce scaling (global & Pakistani Cash-on-Delivery markets), SaaS lead generation, and 1-on-1 paid ads mentorship.
+- **Website:** https://affanrunsads.github.io/metaportfolio/
+- **Email:** affanrunsads@gmail.com
+- **Instagram:** https://www.instagram.com/affanrunsads/
+- **LinkedIn:** https://pk.linkedin.com/in/muhammadaffankhan01
+
+## Verified Performance Highlights
+- **Lowest Cost Per Result (CPR):** $0.02 (Rs 5 in Pakistan)
+- **Peak Click-Through Rate (CTR):** 11%
+- **Average Return on Ad Spend (ROAS):** 5+
+- **Featured Case Studies:**
+  - Scaling an e-commerce fashion & accessories brand (USA & UAE) to **5.2x ROAS** and **$145K revenue** in 45 days.
+  - Generating **$0.15** (Rs 40 in Pakistan) high-intent SaaS trial signups.
+  - eBook launch generating **12x ROAS** and sub-**$0.02** CPR (sub-Rs 5 in Pakistan).
+
+## Core Pages
+- [Home & Meta Ads Performance Calculator](https://affanrunsads.github.io/metaportfolio/): Overview, performance highlights, reels preview, mentorship teaser, and interactive Meta Ads calculator.
+- [About Muhammad Affan Khan](https://affanrunsads.github.io/metaportfolio/about.html): Background, core skills, and career timeline.
+- [Services & Packages](https://affanrunsads.github.io/metaportfolio/services.html): Meta Ads management retainers, creative/hook audits, CAPI tracking setup, and 1:1 consulting ($350–$3,000 USD / PKR equivalents).
+- [Case Studies & Audits](https://affanrunsads.github.io/metaportfolio/case-studies.html): Detailed e-commerce, SaaS, and info-product scaling breakdowns.
+- [Campaign Simulator & ROAS Planner](https://affanrunsads.github.io/metaportfolio/simulator.html): Interactive ROI, breakeven ROAS, and net profit modeling across Meta, Google, and TikTok Ads.
+- [Mentorship Program](https://affanrunsads.github.io/metaportfolio/mentorship.html): Hands-on paid ads training with real account practice.
+- [Portfolio & Reels](https://affanrunsads.github.io/metaportfolio/portfolio.html): Video breakdowns, client reviews, and campaign reels.
+- [Client Testimonials & Results](https://affanrunsads.github.io/metaportfolio/testimonials.html): Client voice notes and campaign result screenshots.
+- [Performance Marketing Blog](https://affanrunsads.github.io/metaportfolio/blog.html): Practical playbooks on Meta Ads scaling, creative testing, CAPI, and Pakistani COD e-commerce.
+- [Contact](https://affanrunsads.github.io/metaportfolio/contact.html): Project inquiries and discovery call scheduling.
+
+## Published Articles by Affan Runs Ads
+- [How to Scale Campaigns Without Skyrocketing CPA](https://affanrunsads.github.io/metaportfolio/blog-scaling-meta-ads.html): Blueprint for vertical (20% budget rule) vs. horizontal scaling on Meta Ads.
+- [CBO vs ABO Strategies for E-Commerce](https://affanrunsads.github.io/metaportfolio/blog-cbo-vs-abo.html): When to use Campaign Budget Optimization vs. Ad Set Budget Optimization.
+- [Framework for Continuous Creative Testing](https://affanrunsads.github.io/metaportfolio/blog-creative-testing.html): Structured creative testing pipeline to beat ad fatigue.
+- [Advanced Conversion API (CAPI) Strategies for COD Businesses](https://affanrunsads.github.io/metaportfolio/blog-capi-cod-businesses-pakistan.html): Optimizing Meta Ads via server-side "Order Delivered" CAPI events for Cash-on-Delivery brands.
+- [Tackling the High Return Rate of Cash on Delivery (COD) in Pakistan](https://affanrunsads.github.io/metaportfolio/blog-cod-return-rates-pakistan.html): Minimizing fake orders and return rates in Pakistani COD e-commerce.
+- [Building Consumer Trust to Shift from COD to Prepayment in Pakistan](https://affanrunsads.github.io/metaportfolio/blog-building-trust-prepayment-pakistan.html): Actionable trust-building tactics to encourage digital prepayments.
+- [Optimizing Meta Ads for a Low-AOV Market in Pakistan](https://affanrunsads.github.io/metaportfolio/blog-optimizing-meta-ads-low-aov-pakistan.html): Protecting unit economics and ROAS on low Average Order Value products.
+- [Navigating Logistics and Last-Mile Delivery Challenges in Pakistan](https://affanrunsads.github.io/metaportfolio/blog-logistics-delivery-challenges-pakistan.html): Reducing delivery failures and return ratios across local couriers.
+- [Scaling E-Commerce Brands in Pakistan Despite Currency Devaluation](https://affanrunsads.github.io/metaportfolio/blog-scaling-despite-currency-devaluation-pakistan.html): Maintaining ad profitability amid PKR/USD currency fluctuations.

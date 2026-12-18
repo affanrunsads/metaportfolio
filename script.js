@@ -607,7 +607,7 @@ hook testing models. Slicing CPC down and lifting CVR through structured
 survey presell routes are proven ways to unlock highly profitable scaling.
 
 Let's scale your brand together.
-Website: https://affanrunsads.github.io/metaportfolio/
+Website: https://affanrunsads.work/
 Contact: affanrunsads@gmail.com
 ===================================================`;
 

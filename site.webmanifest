@@ -1,0 +1,21 @@
+{
+  "name": "Affan Runs Ads — Muhammad Affan Khan",
+  "short_name": "Affan Runs Ads",
+  "description": "Meta Ads Specialist & Performance Marketer — case studies, ROAS simulator, mentorship, and scaling playbooks.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "images/profile.png",
+      "sizes": "1080x1080",
+      "type": "image/png"
+    }
+  ]
+}

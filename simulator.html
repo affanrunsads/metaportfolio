@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Campaign Simulator &amp; ROAS Planner | Affan Runs Ads — Advanced ROI Modeling</title>
-    <meta name="description" content="Simulate paid traffic campaigns, estimate conversion efficiency, and calculate breakeven ROAS across Meta, Google, and TikTok Ads using Muhammad Affan Khan's advanced planner.">
-    <meta name="keywords" content="Ad Campaign Simulator, ROAS Calculator, paid traffic ROI, campaign budget planner, Facebook Ads ROI planner, affan meta ads, affanrunsads">
-        <meta name="author" content="Muhammad Affan Khan (Affan Runs Ads)">
+    <title>Campaign Simulator &amp; Real-Profit ROAS Planner | Affan Runs Ads</title>
+    <meta name="description" content="Simulate Meta, Google, TikTok &amp; YouTube Ads with real-business costs: return/RTO rate, COGS, shipping, reverse courier fees, payment fees, ad tax, repeat LTV, sensitivity analysis, and CSV/TXT P&amp;L exports.">
+    <meta name="keywords" content="Ad Campaign Simulator, ROAS Calculator, COD return rate calculator, break even ROAS calculator, Meta Ads profit calculator Pakistan, Facebook Ads ROI planner, affan runs ads, affanrunsads">
+    <meta name="author" content="Muhammad Affan Khan (Affan Runs Ads)">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="alternate" type="text/plain" title="LLMs Profile" href="https://affanrunsads.work/llms.txt">
     <link rel="alternate" type="text/plain" title="LLMs Full Knowledge Base" href="https://affanrunsads.work/llms-full.txt">
@@ -14,8 +14,8 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Campaign Simulator &amp; ROAS Planner | Affan Runs Ads">
-    <meta property="og:description" content="Predict campaign profitability, conversion metrics, and CPA. Tailor ROI modeling for E-commerce, SaaS, Info Products, and Leads.">
+    <meta property="og:title" content="Campaign Simulator &amp; Real-Profit ROAS Planner | Affan Runs Ads">
+    <meta property="og:description" content="CFO-grade Meta, Google &amp; TikTok Ads profit simulator with Return/RTO rate, shipping, reverse courier fees, ad tax, gateway fees, LTV, P&amp;L ledger, and what-if levers.">
     <meta property="og:url" content="https://affanrunsads.work/simulator.html">
     <meta property="og:image" content="https://affanrunsads.work/images/profile.png">
     <meta property="og:image:width" content="1080">
@@ -25,30 +25,693 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Campaign Simulator &amp; ROAS Planner | Affan Runs Ads">
-    <meta name="twitter:description" content="Advanced campaign profitability and CPA simulation for paid acquisition.">
+    <meta name="twitter:title" content="Campaign Simulator &amp; Real-Profit ROAS Planner | Affan Runs Ads">
+    <meta name="twitter:description" content="Model real net profit after returns, RTO shipping, COGS, payment fees, ad tax, and repeat purchases.">
     <meta name="twitter:image" content="https://affanrunsads.work/images/profile.png">
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-        <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#0a0a0a">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="images/profile.png">
     <link rel="manifest" href="site.webmanifest">
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Simulator Pro Dashboard Styles (dark + light theme compatible) */
+        .sim-shell {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .sim-card {
+            background: var(--black);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .sim-presets-bar {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (min-width: 960px) {
+            .sim-presets-bar {
+                grid-template-columns: 1.1fr 1.5fr auto;
+                align-items: end;
+            }
+        }
+
+        .sim-preset-label {
+            display: block;
+            color: var(--gold);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            margin-bottom: 0.55rem;
+        }
+
+        .sim-pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .sim-pill {
+            padding: 0.5rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sim-pill:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .sim-pill.active {
+            background: var(--gold);
+            color: #0a0a0a;
+            border-color: var(--gold);
+        }
+
+        .sim-pill:focus-visible,
+        .sim-tab-btn:focus-visible,
+        .sim-action-btn:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .sim-workspace {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        @media (min-width: 1024px) {
+            .sim-workspace {
+                grid-template-columns: 440px 1fr;
+            }
+        }
+
+        .sim-inputs-panel {
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            .sim-inputs-panel {
+                position: sticky;
+                top: 90px;
+            }
+        }
+
+        /* Accessible Tabs inside Input Panel */
+        .sim-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.35rem;
+            background: var(--black-light);
+            border: 1px solid var(--border-color-light);
+            border-radius: 10px;
+            padding: 0.3rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .sim-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.55rem 0.4rem;
+            border-radius: 7px;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sim-tab-btn[aria-selected="true"] {
+            background: var(--gold);
+            color: #0a0a0a;
+        }
+
+        .sim-tab-panel[hidden] {
+            display: none;
+        }
+
+        /* Modern Accessible Range Sliders (per Modern Web Guidance) */
+        .sim-field {
+            margin-bottom: 1.15rem;
+        }
+
+        .sim-field:last-child {
+            margin-bottom: 0;
+        }
+
+        .sim-field-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .sim-field-head label {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .sim-field-hint {
+            font-size: 0.72rem;
+            color: var(--text-darker);
+            line-height: 1.4;
+            margin-bottom: 0.3rem;
+        }
+
+        .sim-num-wrap {
+            display: inline-flex;
+            align-items: center;
+            background: var(--black-light);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0 0.45rem;
+            min-width: 96px;
+        }
+
+        .sim-num-wrap:focus-within {
+            border-color: var(--gold);
+        }
+
+        .sim-num-prefix,
+        .sim-num-suffix {
+            font-size: 0.74rem;
+            color: var(--gold);
+            font-weight: 700;
+            user-select: none;
+        }
+
+        .sim-num-wrap input[type="number"] {
+            width: 72px;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.35rem 0.25rem;
+            text-align: right;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        input[type="range"].sim-range {
+            --slider-track-size: 0.38rem;
+            --slider-thumb-size: 1.1rem;
+            --slider-track-radius: 999px;
+            --slider-thumb-radius: 50%;
+            --slider-track-color: rgba(136, 136, 136, 0.32);
+            --slider-fill-color: #D4AF37;
+            --slider-thumb-color: #F4E4BC;
+            --attr-min: 0;
+            --attr-max: 100;
+            --control-value: 50;
+            --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+            appearance: none;
+            -webkit-appearance: none;
+            inline-size: 100%;
+            block-size: 1.85rem;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"].sim-range::-webkit-slider-runnable-track {
+            block-size: var(--slider-track-size);
+            border: 0;
+            border-radius: var(--slider-track-radius);
+            background: linear-gradient(
+                to right,
+                var(--slider-fill-color) var(--slider-progress),
+                var(--slider-track-color) var(--slider-progress)
+            );
+        }
+
+        input[type="range"].sim-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            inline-size: var(--slider-thumb-size);
+            block-size: var(--slider-thumb-size);
+            margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+            border: 2px solid #0a0a0a;
+            border-radius: var(--slider-thumb-radius);
+            background: var(--slider-thumb-color);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.55);
+        }
+
+        input[type="range"].sim-range::-moz-range-track {
+            block-size: var(--slider-track-size);
+            border: 0;
+            border-radius: var(--slider-track-radius);
+            background: var(--slider-track-color);
+        }
+
+        input[type="range"].sim-range::-moz-range-progress {
+            block-size: var(--slider-track-size);
+            border-radius: var(--slider-track-radius);
+            background: var(--slider-fill-color);
+        }
+
+        input[type="range"].sim-range::-moz-range-thumb {
+            inline-size: var(--slider-thumb-size);
+            block-size: var(--slider-thumb-size);
+            border: 2px solid #0a0a0a;
+            border-radius: var(--slider-thumb-radius);
+            background: var(--slider-thumb-color);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.55);
+        }
+
+        input[type="range"].sim-range:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .sim-range-bounds {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--text-darker);
+            margin-top: -0.25rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Outputs Column */
+        .sim-outputs-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sim-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+        }
+
+        @media (max-width: 440px) {
+            .sim-kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 720px) {
+            .sim-kpi-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .sim-kpi {
+            background: var(--black);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.05rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .sim-kpi.kpi-hero {
+            grid-column: 1 / -1;
+            border-color: rgba(212, 175, 55, 0.45);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, var(--black) 70%);
+            padding: 1.25rem 1.25rem;
+        }
+
+        .sim-kpi-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--text-darker);
+            font-weight: 700;
+        }
+
+        .sim-kpi-val {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .sim-kpi.kpi-hero .sim-kpi-val {
+            font-size: clamp(1.65rem, 3vw, 2.25rem);
+        }
+
+        .sim-kpi-sub {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sim-gold { color: var(--gold); }
+        .sim-green { color: #2ecc71; }
+        .sim-red { color: #e74c3c; }
+        .sim-amber { color: #f39c12; }
+
+        /* Stacked Cost Bar */
+        .sim-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--gold);
+            margin-bottom: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sim-section-title span.meta {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            color: var(--text-darker);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .sim-stack-bar {
+            display: flex;
+            width: 100%;
+            height: 20px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: var(--black-lighter);
+            margin-bottom: 0.9rem;
+        }
+
+        .sim-stack-seg {
+            height: 100%;
+            transition: width 0.25s ease;
+        }
+
+        .sim-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem 0.9rem;
+            font-size: 0.78rem;
+            color: var(--text-sub);
+        }
+
+        .sim-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sim-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        /* Funnel Bars */
+        .sim-funnel {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .sim-funnel-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 78px;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .sim-funnel-track {
+            width: 100%;
+            height: 14px;
+            background: var(--black-lighter);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .sim-funnel-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        .sim-funnel-num {
+            text-align: right;
+            font-weight: 700;
+            color: var(--text-color);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* What-If Lever Grid */
+        .sim-levers {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .sim-levers {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .sim-lever-card {
+            background: var(--black-light);
+            border: 1px solid var(--border-color-light);
+            border-radius: 8px;
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .sim-lever-title {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .sim-lever-gain {
+            font-size: 1.15rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sim-lever-bar-bg {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            margin-top: 0.2rem;
+        }
+
+        .sim-lever-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), #2ecc71);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        /* P&L Ledger Table */
+        .sim-ledger {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sim-ledger tr {
+            border-bottom: 1px solid var(--border-color-light);
+        }
+
+        .sim-ledger tr:last-child {
+            border-bottom: none;
+        }
+
+        .sim-ledger td {
+            padding: 0.55rem 0.25rem;
+            color: var(--text-sub);
+        }
+
+        .sim-ledger td:last-child {
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .sim-ledger tr.sim-ledger-sub td {
+            color: var(--gold);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            padding-top: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sim-ledger tr.sim-ledger-total td {
+            font-size: 0.98rem;
+            font-weight: 800;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.45);
+        }
+
+        /* Scale Health Meter */
+        .sim-meter-track {
+            width: 100%;
+            height: 10px;
+            background: var(--black-lighter);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 0.45rem;
+        }
+
+        .sim-meter-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease, background 0.35s ease;
+        }
+
+        .sim-meter-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--text-darker);
+            font-weight: 600;
+        }
+
+        /* Action buttons row */
+        .sim-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+
+        @media (min-width: 640px) {
+            .sim-actions {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .sim-action-btn {
+            padding: 0.65rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--gold);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .sim-action-btn:hover {
+            background: var(--gold);
+            color: #0a0a0a;
+            border-color: var(--gold);
+        }
+
+        .sim-target-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+            padding: 0.9rem 1rem;
+            background: var(--black-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .sim-toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--gold);
+            color: #0a0a0a;
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 10002;
+        }
+
+        .sim-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
 
     <!-- JSON-LD: SoftwareApplication / Tool Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Affan Runs Ads Campaign Simulator & ROAS Planner",
+      "name": "Affan Runs Ads Real-Profit Campaign Simulator & ROAS Planner",
       "url": "https://affanrunsads.work/simulator.html",
-      "description": "Interactive paid acquisition ROI calculator and campaign simulator with tailored platform and industry standard presets.",
+      "description": "Interactive paid acquisition profit & loss simulator across Meta, Google, TikTok, and YouTube Ads modeling Return/RTO rate, COGS, outbound & reverse shipping, payment fees, ad tax, repeat LTV, sensitivity levers, and CSV/TXT exports.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All",
-      "browserRequirements": "Requires JavaScript. Requires HTML5."
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@id": "https://affanrunsads.work/#person"
+      },
+      "featureList": [
+        "Return & RTO rate modeling",
+        "Outbound and reverse courier shipping costs",
+        "Ad platform tax / FX fee buffer",
+        "Payment gateway & COD handling fees",
+        "Packaging & fixed monthly overhead",
+        "90-day repeat buyer LTV profit projection",
+        "Break-even ROAS & Max Allowable CPA calculator",
+        "What-if profit sensitivity levers",
+        "Shareable URL presets, TXT & CSV P&L exports"
+      ]
     }
     </script>
     <script type="application/ld+json">
@@ -189,197 +852,443 @@
     <!-- Page Hero -->
     <section class="page-hero">
         <div class="hero-bg"></div>
-        <span class="page-hero-eyebrow">Interactive Analytics</span>
-        <h1 class="page-hero-title">ROI Simulator &amp; ROAS Planner</h1>
-        <p class="page-hero-desc">Play with realistic campaign models. Choose your platform, select your business vertical, and map exact profitability vectors in seconds.</p>
+        <span class="page-hero-eyebrow">CFO-Grade Profit Modeling</span>
+        <h1 class="page-hero-title">Real-Profit Ad Simulator &amp; ROAS Planner</h1>
+        <p class="page-hero-desc">Go beyond fake Ads Manager ROAS. Factor in return / RTO rates, outbound &amp; reverse courier shipping, COGS, payment fees, ad tax, packaging, fixed overhead, and repeat buyer LTV in real time.</p>
     </section>
 
-    <!-- Infinite Horizontal Results Marquee -->
-    <div class="marquee-container">
-        <div class="marquee-track">
-            <div class="marquee-item"><span class="divider">&bull;</span> META ADS SPECIALIST</div>
-            <div class="marquee-item"><span class="divider">&bull;</span> PEAK CTR <span class="highlight-metric">11%</span></div>
-            <div class="marquee-item"><span class="divider">&bull;</span> SCALE BLUEPRINTS</div>
-            <div class="marquee-item"><span class="divider">&bull;</span> LOWEST CPR <span class="highlight-metric">$0.02</span></div>
-            <div class="marquee-item"><span class="divider">&bull;</span> AVERAGE ROAS <span class="highlight-gold-metric">5+</span></div>
-            <div class="marquee-item"><span class="divider">&bull;</span> FULL-FUNNEL CONVERSIONS</div>
-            <div class="marquee-item"><span class="divider">&bull;</span> GLOBAL CLIENT BASE</div>
-            <div class="marquee-item"><span class="divider">&bull;</span> PIXEL &amp; CAPI INTEGRATION</div>
-
-            <!-- Duplicate items for seamless infinite looping -->
-            <div class="marquee-item"><span class="divider">&bull;</span> META ADS SPECIALIST</div>
-            <div class="marquee-item"><span class="divider">&bull;</span> PEAK CTR <span class="highlight-metric">11%</span></div>
-            <div class="marquee-item"><span class="divider">&bull;</span> SCALE BLUEPRINTS</div>
-            <div class="marquee-item"><span class="divider">&bull;</span> LOWEST CPR <span class="highlight-metric">$0.02</span></div>
-            <div class="marquee-item"><span class="divider">&bull;</span> AVERAGE ROAS <span class="highlight-gold-metric">5+</span></div>
-            <div class="marquee-item"><span class="divider">&bull;</span> FULL-FUNNEL CONVERSIONS</div>
-            <div class="marquee-item"><span class="divider">&bull;</span> GLOBAL CLIENT BASE</div>
-            <div class="marquee-item"><span class="divider">&bull;</span> PIXEL &amp; CAPI INTEGRATION</div>
-        </div>
-    </div>
-
     <!-- Advanced Simulator Dashboard Section -->
-    <section class="simulator-section" style="background: var(--black-light); border-top: 1px solid rgba(212, 175, 55, 0.1); border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-top: 3rem;">
-        <div class="calculator-container" style="max-width: 1200px; margin: 0 auto; padding: 0 var(--container-padding);">
+    <section class="simulator-section" style="background: var(--black-light); border-top: 1px solid rgba(212, 175, 55, 0.1); border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-top: 2.5rem;">
+        <div class="sim-shell">
 
-            <!-- Controls / Presets -->
-            <div class="presets-wrapper" style="background: var(--black); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-bottom: 3rem; display: flex; flex-direction: column; gap: 1.5rem; box-shadow: 0 8px 25px rgba(0,0,0,0.4);">
-                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--gold); border-bottom: 1px solid rgba(212,175,55,0.1); padding-bottom: 0.5rem; font-weight: 600;">Configure Dashboard Presets</h3>
-
-                <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;" id="preset-grid">
-                    <!-- Platform Selector -->
-                    <div class="form-group">
-                        <label style="color: var(--gold); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.5rem; text-transform: uppercase;">1. Select Ad Platform</label>
-                        <div class="reels-filter" style="margin-bottom: 0; justify-content: flex-start; gap: 0.5rem;">
-                            <button type="button" class="filter-btn active" data-platform="meta" style="font-size: 0.75rem; padding: 0.5rem 1rem;">Meta Ads</button>
-                            <button type="button" class="filter-btn" data-platform="google" style="font-size: 0.75rem; padding: 0.5rem 1rem;">Google Ads</button>
-                            <button type="button" class="filter-btn" data-platform="tiktok" style="font-size: 0.75rem; padding: 0.5rem 1rem;">TikTok Ads</button>
-                            <button type="button" class="filter-btn" data-platform="youtube" style="font-size: 0.75rem; padding: 0.5rem 1rem;">YouTube Ads</button>
-                        </div>
+            <!-- Presets & Currency Bar -->
+            <div class="sim-card sim-presets-bar">
+                <div>
+                    <span class="sim-preset-label">1. Ad Platform</span>
+                    <div class="sim-pill-group" role="group" aria-label="Ad platform">
+                        <button type="button" class="sim-pill active" data-platform="meta">Meta Ads</button>
+                        <button type="button" class="sim-pill" data-platform="google">Google Ads</button>
+                        <button type="button" class="sim-pill" data-platform="tiktok">TikTok Ads</button>
+                        <button type="button" class="sim-pill" data-platform="youtube">YouTube Ads</button>
                     </div>
+                </div>
 
-                    <!-- Business Model Selector -->
-                    <div class="form-group">
-                        <label style="color: var(--gold); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.5rem; text-transform: uppercase;">2. Select Business Model</label>
-                        <div class="reels-filter" style="margin-bottom: 0; justify-content: flex-start; gap: 0.5rem; flex-wrap: wrap;">
-                            <button type="button" class="filter-btn active" data-model="ecommerce" style="font-size: 0.75rem; padding: 0.5rem 1rem;">E-Commerce</button>
-                            <button type="button" class="filter-btn" data-model="saas" style="font-size: 0.75rem; padding: 0.5rem 1rem;">B2B SaaS</button>
-                            <button type="button" class="filter-btn" data-model="infoproduct" style="font-size: 0.75rem; padding: 0.5rem 1rem;">Info Products</button>
-                            <button type="button" class="filter-btn" data-model="leads" style="font-size: 0.75rem; padding: 0.5rem 1rem;">Local Leads</button>
-                        </div>
+                <div>
+                    <span class="sim-preset-label">2. Business Model Preset</span>
+                    <div class="sim-pill-group" role="group" aria-label="Business model">
+                        <button type="button" class="sim-pill active" data-model="ecommerce">E-Commerce</button>
+                        <button type="button" class="sim-pill" data-model="cod">COD E-Commerce</button>
+                        <button type="button" class="sim-pill" data-model="saas">B2B SaaS</button>
+                        <button type="button" class="sim-pill" data-model="infoproduct">Info Products</button>
+                        <button type="button" class="sim-pill" data-model="leads">Local Leads</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="sim-preset-label">3. Currency</span>
+                    <div class="sim-pill-group" role="group" aria-label="Currency">
+                        <button type="button" class="sim-pill active" data-sim-currency="usa">USD ($)</button>
+                        <button type="button" class="sim-pill" data-sim-currency="pakistan">PKR (Rs)</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Double Column Layout -->
-            <div class="calculator-grid" style="display: grid; grid-template-columns: 1fr; gap: 3rem;">
+            <!-- Main Two-Column Workspace -->
+            <div class="sim-workspace">
 
-                <!-- Inputs Column -->
-                <div class="calc-inputs-card" style="margin-bottom: 0;">
-                    <h3 class="calc-card-title">Adjust Profitability Knobs</h3>
+                <!-- LEFT: Tabbed Input Knobs -->
+                <div class="sim-card sim-inputs-panel">
+                    <h2 class="sim-section-title" style="margin-bottom: 1rem;">
+                        Business Inputs
+                        <span class="meta" id="sim-preset-badge">Meta &bull; E-Commerce</span>
+                    </h2>
 
-                    <!-- Budget Input -->
-                    <div class="calc-form-group">
-                        <label for="sim-budget-range">Monthly Ad Spend</label>
-                        <input type="range" id="sim-budget-range" min="1000" max="100000" step="1000" value="10000">
-                        <div class="calc-range-output">
-                            <span class="usa-only">$1,000</span>
-                            <span class="pakistan-only">Rs 10,000</span>
-                            <input type="number" id="sim-budget" value="10000" min="100" max="10000000">
-                            <span class="usa-only">$100,000+</span>
-                            <span class="pakistan-only">Rs 5,000,000+</span>
+                    <div class="sim-tabs" role="tablist" aria-label="Simulator input categories">
+                        <button type="button" class="sim-tab-btn" role="tab" id="tab-funnel" aria-selected="true" aria-controls="panel-funnel">1. Funnel</button>
+                        <button type="button" class="sim-tab-btn" role="tab" id="tab-costs" aria-selected="false" aria-controls="panel-costs">2. Returns &amp; Costs</button>
+                        <button type="button" class="sim-tab-btn" role="tab" id="tab-scale" aria-selected="false" aria-controls="panel-scale">3. LTV &amp; Overhead</button>
+                    </div>
+
+                    <!-- TAB 1: Traffic & Funnel -->
+                    <div id="panel-funnel" class="sim-tab-panel" role="tabpanel" aria-labelledby="tab-funnel">
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-budget-range">Monthly Ad Spend</label>
+                                <div class="sim-num-wrap">
+                                    <span class="sim-num-prefix" data-currency-sym>$</span>
+                                    <input type="number" id="sim-budget" value="10000" min="100" max="50000000" aria-label="Monthly ad spend value">
+                                </div>
+                            </div>
+                            <input type="range" class="sim-range" id="sim-budget-range" min="1000" max="100000" step="500" value="10000">
+                            <div class="sim-range-bounds"><span id="bound-budget-min">$1,000</span><span id="bound-budget-max">$100,000</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-cpc-range">Cost Per Click (CPC)</label>
+                                <div class="sim-num-wrap">
+                                    <span class="sim-num-prefix" data-currency-sym>$</span>
+                                    <input type="number" id="sim-cpc" value="0.85" step="0.01" min="0.01" aria-label="Cost per click value">
+                                </div>
+                            </div>
+                            <input type="range" class="sim-range" id="sim-cpc-range" min="0.10" max="5.00" step="0.05" value="0.85">
+                            <div class="sim-range-bounds"><span id="bound-cpc-min">$0.10</span><span id="bound-cpc-max">$5.00</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-lpv-range">Landing Page View Rate</label>
+                                <div class="sim-num-wrap">
+                                    <input type="number" id="sim-lpv" value="82" min="20" max="100" step="1" aria-label="Landing page view rate percent">
+                                    <span class="sim-num-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="sim-field-hint">% of link clicks that finish loading your page (80%+ is healthy).</div>
+                            <input type="range" class="sim-range" id="sim-lpv-range" min="20" max="100" step="1" value="82">
+                            <div class="sim-range-bounds"><span>20% (Slow)</span><span>100% (Instant)</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-conv-range">Landing Page Conversion Rate</label>
+                                <div class="sim-num-wrap">
+                                    <input type="number" id="sim-conv" value="2.2" step="0.1" min="0.05" max="40" aria-label="Conversion rate percent">
+                                    <span class="sim-num-suffix">%</span>
+                                </div>
+                            </div>
+                            <input type="range" class="sim-range" id="sim-conv-range" min="0.2" max="15.0" step="0.1" value="2.2">
+                            <div class="sim-range-bounds"><span>0.2%</span><span>15.0%</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-aov-range">Average Order Value (AOV)</label>
+                                <div class="sim-num-wrap">
+                                    <span class="sim-num-prefix" data-currency-sym>$</span>
+                                    <input type="number" id="sim-aov" value="75" min="1" aria-label="Average order value">
+                                </div>
+                            </div>
+                            <input type="range" class="sim-range" id="sim-aov-range" min="10" max="1000" step="5" value="75">
+                            <div class="sim-range-bounds"><span id="bound-aov-min">$10</span><span id="bound-aov-max">$1,000</span></div>
                         </div>
                     </div>
 
-                    <!-- CPC Input -->
-                    <div class="calc-form-group">
-                        <label for="sim-cpc-range">Cost Per Click (CPC)</label>
-                        <input type="range" id="sim-cpc-range" min="0.10" max="5.00" step="0.05" value="0.80">
-                        <div class="calc-range-output">
-                            <span class="usa-only">$0.10</span>
-                            <span class="pakistan-only">Rs 1</span>
-                            <input type="number" id="sim-cpc" value="0.80" step="0.01" min="0.01">
-                            <span class="usa-only">$5.00</span>
-                            <span class="pakistan-only">Rs 150</span>
+                    <!-- TAB 2: Returns & Unit Costs -->
+                    <div id="panel-costs" class="sim-tab-panel" role="tabpanel" aria-labelledby="tab-costs" hidden>
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-return-range">Return / RTO / Cancel Rate</label>
+                                <div class="sim-num-wrap">
+                                    <input type="number" id="sim-return" value="6" min="0" max="80" step="1" aria-label="Return or RTO rate percent">
+                                    <span class="sim-num-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="sim-field-hint">Refunds, fake orders, or COD Return-to-Origin parcels.</div>
+                            <input type="range" class="sim-range" id="sim-return-range" min="0" max="60" step="1" value="6">
+                            <div class="sim-range-bounds"><span>0% (No returns)</span><span>60% (Severe RTO)</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-margin-range">Product Cost / COGS (% of AOV)</label>
+                                <div class="sim-num-wrap">
+                                    <input type="number" id="sim-margin" value="30" min="0" max="95" step="1" aria-label="COGS percent">
+                                    <span class="sim-num-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="sim-field-hint">Applied to delivered orders (returned goods assumed restocked).</div>
+                            <input type="range" class="sim-range" id="sim-margin-range" min="0" max="85" step="1" value="30">
+                            <div class="sim-range-bounds"><span>0% (Digital)</span><span>85% (Low margin)</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-ship-range">Outbound Shipping (per order)</label>
+                                <div class="sim-num-wrap">
+                                    <span class="sim-num-prefix" data-currency-sym>$</span>
+                                    <input type="number" id="sim-ship" value="5" min="0" step="0.5" aria-label="Outbound shipping per order">
+                                </div>
+                            </div>
+                            <input type="range" class="sim-range" id="sim-ship-range" min="0" max="40" step="0.5" value="5">
+                            <div class="sim-range-bounds"><span id="bound-ship-min">$0</span><span id="bound-ship-max">$40</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-retfee-range">Reverse / Return Fee (per RTO)</label>
+                                <div class="sim-num-wrap">
+                                    <span class="sim-num-prefix" data-currency-sym>$</span>
+                                    <input type="number" id="sim-retfee" value="6" min="0" step="0.5" aria-label="Reverse shipping fee per returned order">
+                                </div>
+                            </div>
+                            <input type="range" class="sim-range" id="sim-retfee-range" min="0" max="40" step="0.5" value="6">
+                            <div class="sim-range-bounds"><span id="bound-retfee-min">$0</span><span id="bound-retfee-max">$40</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-pack-range">Packaging / Handling (per order)</label>
+                                <div class="sim-num-wrap">
+                                    <span class="sim-num-prefix" data-currency-sym>$</span>
+                                    <input type="number" id="sim-pack" value="1.5" min="0" step="0.5" aria-label="Packaging cost per order">
+                                </div>
+                            </div>
+                            <input type="range" class="sim-range" id="sim-pack-range" min="0" max="20" step="0.5" value="1.5">
+                            <div class="sim-range-bounds"><span id="bound-pack-min">$0</span><span id="bound-pack-max">$20</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-gateway-range">Payment Gateway / COD Fee</label>
+                                <div class="sim-num-wrap">
+                                    <input type="number" id="sim-gateway" value="2.9" min="0" max="15" step="0.1" aria-label="Payment gateway fee percent">
+                                    <span class="sim-num-suffix">%</span>
+                                </div>
+                            </div>
+                            <input type="range" class="sim-range" id="sim-gateway-range" min="0" max="10" step="0.1" value="2.9">
+                            <div class="sim-range-bounds"><span>0%</span><span>10%</span></div>
                         </div>
                     </div>
 
-                    <!-- Conversion Rate Input -->
-                    <div class="calc-form-group">
-                        <label for="sim-conv-range">Conversion Rate (%)</label>
-                        <input type="range" id="sim-conv-range" min="0.1" max="15.0" step="0.1" value="2.0">
-                        <div class="calc-range-output">
-                            <span>0.1%</span>
-                            <input type="number" id="sim-conv" value="2.0" step="0.1" min="0.01">
-                            <span>15.0%</span>
+                    <!-- TAB 3: Taxes, Overhead & LTV -->
+                    <div id="panel-scale" class="sim-tab-panel" role="tabpanel" aria-labelledby="tab-scale" hidden>
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-adtax-range">Ad Platform Tax &amp; FX Buffer</label>
+                                <div class="sim-num-wrap">
+                                    <input type="number" id="sim-adtax" value="0" min="0" max="30" step="0.5" aria-label="Ad platform tax and FX buffer percent">
+                                    <span class="sim-num-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="sim-field-hint">Card withholding tax, bank FX spread, or VAT on ad invoices (e.g., 5%–15% in Pakistan).</div>
+                            <input type="range" class="sim-range" id="sim-adtax-range" min="0" max="25" step="0.5" value="0">
+                            <div class="sim-range-bounds"><span>0%</span><span>25%</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-fixed-range">Fixed Monthly Overhead / Agency</label>
+                                <div class="sim-num-wrap">
+                                    <span class="sim-num-prefix" data-currency-sym>$</span>
+                                    <input type="number" id="sim-fixed" value="300" min="0" step="50" aria-label="Fixed monthly overhead">
+                                </div>
+                            </div>
+                            <div class="sim-field-hint">Shopify, SaaS tools, creative production, or retainer fee.</div>
+                            <input type="range" class="sim-range" id="sim-fixed-range" min="0" max="5000" step="50" value="300">
+                            <div class="sim-range-bounds"><span id="bound-fixed-min">$0</span><span id="bound-fixed-max">$5,000</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-repeat-range">90-Day Repeat Order Rate</label>
+                                <div class="sim-num-wrap">
+                                    <input type="number" id="sim-repeat" value="20" min="0" max="200" step="5" aria-label="90-day repeat order rate percent">
+                                    <span class="sim-num-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="sim-field-hint">Share of delivered customers who buy again within 90 days (no extra ad spend).</div>
+                            <input type="range" class="sim-range" id="sim-repeat-range" min="0" max="150" step="5" value="20">
+                            <div class="sim-range-bounds"><span>0% (1-time)</span><span>150% (High LTV)</span></div>
+                        </div>
+
+                        <div class="sim-field">
+                            <div class="sim-field-head">
+                                <label for="sim-target-range">Target Monthly Net Profit</label>
+                                <div class="sim-num-wrap">
+                                    <span class="sim-num-prefix" data-currency-sym>$</span>
+                                    <input type="number" id="sim-target" value="5000" min="0" step="250" aria-label="Target monthly net profit">
+                                </div>
+                            </div>
+                            <div class="sim-field-hint">Reverse-calculates the monthly ad spend needed at current margins.</div>
+                            <input type="range" class="sim-range" id="sim-target-range" min="0" max="50000" step="250" value="5000">
+                            <div class="sim-range-bounds"><span id="bound-target-min">$0</span><span id="bound-target-max">$50,000</span></div>
                         </div>
                     </div>
 
-                    <!-- AOV Input -->
-                    <div class="calc-form-group">
-                        <label for="sim-aov-range">Average Order Value (AOV)</label>
-                        <input type="range" id="sim-aov-range" min="10" max="1000" step="5" value="75">
-                        <div class="calc-range-output">
-                            <span class="usa-only">$10</span>
-                            <span class="pakistan-only">Rs 500</span>
-                            <input type="number" id="sim-aov" value="75" min="1">
-                            <span class="usa-only">$1,000</span>
-                            <span class="pakistan-only">Rs 50,000</span>
-                        </div>
-                    </div>
-
-                    <!-- Advanced parameters: Funnel Leakage / COGS % -->
-                    <div class="calc-form-group" style="margin-bottom: 0;">
-                        <label for="sim-margin-range">Cost of Goods / Funnel Friction (%)</label>
-                        <input type="range" id="sim-margin-range" min="5" max="85" step="1" value="30">
-                        <div class="calc-range-output">
-                            <span>5% (Thin COGS)</span>
-                            <input type="number" id="sim-margin" value="30" min="0" max="100">
-                            <span>85% (High Cost)</span>
-                        </div>
+                    <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color-light); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                        <span style="font-size: 0.74rem; color: var(--text-darker);">Tip: adjust returns &amp; shipping in tab 2!</span>
+                        <button type="button" id="btn-reset-preset" class="sim-action-btn" style="padding: 0.4rem 0.85rem;">Reset Preset</button>
                     </div>
                 </div>
 
-                <!-- Outputs Column -->
-                <div class="calc-outputs-card" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <h3 class="calc-card-title">Computed Performance Deck</h3>
+                <!-- RIGHT: Real-Time Analytics & Outputs -->
+                <div class="sim-outputs-col">
 
-                        <!-- Core Metrics -->
-                        <div class="calc-results-grid" style="margin-bottom: 1.5rem;">
-                            <div class="calc-result-item">
-                                <span class="calc-result-label">Simulated Clicks</span>
-                                <span class="calc-result-value" id="sim-clicks-val" style="transition: color 0.3s ease;">0</span>
-                            </div>
-                            <div class="calc-result-item">
-                                <span class="calc-result-label">Cost per conversion (CPA)</span>
-                                <span class="calc-result-value" id="sim-cpa-val" style="color: var(--gold);">0</span>
-                            </div>
-                            <div class="calc-result-item">
-                                <span class="calc-result-label">Est. Conversions</span>
-                                <span class="calc-result-value" id="sim-purchases-val">0</span>
-                            </div>
-                            <div class="calc-result-item">
-                                <span class="calc-result-label">Gross Revenue</span>
-                                <span class="calc-result-value highlight-gold" id="sim-rev-val">0</span>
-                            </div>
-                            <div class="calc-result-item">
-                                <span class="calc-result-label">Simulated ROAS</span>
-                                <span class="calc-result-value highlight-gold" id="sim-roas-val">0.00x</span>
-                            </div>
-                            <div class="calc-result-item">
-                                <span class="calc-result-label">Breakeven ROAS</span>
-                                <span class="calc-result-value" id="sim-be-roas-val" style="color: #999;">1.43x</span>
-                            </div>
-                            <div class="calc-result-item full-width" style="padding: 1.25rem;">
-                                <span class="calc-result-label">Projected Net profit</span>
-                                <span class="calc-result-value" id="sim-profit-val" style="font-size: 1.6rem;">0</span>
-                            </div>
+                    <!-- Hero KPI Grid -->
+                    <div class="sim-kpi-grid">
+                        <div class="sim-kpi kpi-hero">
+                            <span class="sim-kpi-label">True Net Profit (First Order, After All Costs)</span>
+                            <span class="sim-kpi-val" id="out-net-profit">$0</span>
+                            <span class="sim-kpi-sub" id="out-net-margin">Net Margin: 0.0% &bull; ROI on Total Spend: 0%</span>
                         </div>
-
-                        <!-- Meter Bar -->
-                        <div class="calc-meter-container" style="margin-bottom: 1.5rem; background: rgba(10,10,10,0.4); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 6px;">
-                            <h4 style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 0.75rem;">Scale Probability Meter</h4>
-                            <div class="calc-meter-bar-wrapper" style="width: 100%; height: 8px; background: var(--black-lighter); border-radius: 4px; overflow: hidden; position: relative; margin-bottom: 0.5rem;">
-                                <div id="simEfficiencyBar" style="width: 50%; height: 100%; background: linear-gradient(to right, #e74c3c, var(--gold), #2ecc71); transition: width 0.4s ease; box-shadow: 0 0 8px rgba(212,175,55,0.4);"></div>
-                            </div>
-                            <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #666; font-weight: 600;">
-                                <span>Unprofitable</span>
-                                <span>Breakeven</span>
-                                <span>Highly Scalable</span>
-                            </div>
+                        <div class="sim-kpi">
+                            <span class="sim-kpi-label">Delivered ROAS</span>
+                            <span class="sim-kpi-val sim-gold" id="out-del-roas">0.00x</span>
+                            <span class="sim-kpi-sub" id="out-gross-roas">Platform ROAS: 0.00x</span>
                         </div>
-
-                        <!-- Dynamic Coach Box -->
-                        <div class="calc-coach-tip" id="sim-coach-tip" style="margin-bottom: 1.5rem;">
-                            <p>Loading simulation logic...</p>
+                        <div class="sim-kpi">
+                            <span class="sim-kpi-label">Break-Even ROAS</span>
+                            <span class="sim-kpi-val" id="out-be-roas">1.00x</span>
+                            <span class="sim-kpi-sub" id="out-max-cpa">Max CPA: $0</span>
+                        </div>
+                        <div class="sim-kpi">
+                            <span class="sim-kpi-label">90-Day LTV Profit</span>
+                            <span class="sim-kpi-val sim-green" id="out-ltv-profit">$0</span>
+                            <span class="sim-kpi-sub" id="out-ltv-sub">With 20% repeat orders</span>
+                        </div>
+                        <div class="sim-kpi">
+                            <span class="sim-kpi-label">Cost / Delivered</span>
+                            <span class="sim-kpi-val" id="out-cpa-del">$0</span>
+                            <span class="sim-kpi-sub" id="out-cpa-gross">Gross CPA: $0</span>
+                        </div>
+                        <div class="sim-kpi">
+                            <span class="sim-kpi-label">Delivered Revenue</span>
+                            <span class="sim-kpi-val sim-gold" id="out-del-rev">$0</span>
+                            <span class="sim-kpi-sub" id="out-lost-rev">Lost to returns: $0</span>
+                        </div>
+                        <div class="sim-kpi">
+                            <span class="sim-kpi-label">Delivered Orders</span>
+                            <span class="sim-kpi-val" id="out-del-orders">0</span>
+                            <span class="sim-kpi-sub" id="out-ret-orders">0 returned</span>
                         </div>
                     </div>
 
-                    <!-- CTAs -->
-                    <div class="calc-cta-container" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 0;">
-                        <button type="button" id="btn-export-sim" class="btn btn-secondary" style="width: 100%; font-weight: 600; border: 1px solid rgba(212,175,55,0.4); background: transparent; color: var(--gold);">Export Detailed Simulation Report</button>
-                        <a href="contact.html" class="btn btn-primary btn-shimmer" style="width: 100%; font-weight: 700; letter-spacing: 0.5px;">Scale These Metrics With Affan</a>
+                    <!-- Scale Health + Target Spend -->
+                    <div class="sim-card">
+                        <h3 class="sim-section-title">
+                            Scale Readiness &amp; Profit Meter
+                            <span class="meta" id="out-health-label">Calculating...</span>
+                        </h3>
+                        <div class="sim-meter-track">
+                            <div class="sim-meter-fill" id="simEfficiencyBar" style="width: 50%;"></div>
+                        </div>
+                        <div class="sim-meter-labels">
+                            <span>Unprofitable</span>
+                            <span>Break-Even</span>
+                            <span>Profitable</span>
+                            <span>Ready to Scale</span>
+                        </div>
+                        <div class="sim-target-row">
+                            <span style="color: var(--text-muted);">Monthly ad spend needed for <strong id="out-target-label" style="color: var(--text-color);">$5,000</strong> net profit:</span>
+                            <strong id="out-required-spend" style="color: var(--gold); font-size: 1rem;">—</strong>
+                        </div>
+                    </div>
+
+                    <!-- Stacked Cost Breakdown Bar -->
+                    <div class="sim-card">
+                        <h3 class="sim-section-title">
+                            <span id="out-stack-title">Where Every Collected Dollar Goes</span>
+                            <span class="meta" id="out-stack-meta">100% Delivered Rev</span>
+                        </h3>
+                        <div class="sim-stack-bar" id="sim-stack-bar" role="img" aria-label="Revenue cost breakdown bar">
+                            <div class="sim-stack-seg" id="seg-ads" style="background: #3498db; width: 0%;"></div>
+                            <div class="sim-stack-seg" id="seg-cogs" style="background: #D4AF37; width: 0%;"></div>
+                            <div class="sim-stack-seg" id="seg-ship" style="background: #e67e22; width: 0%;"></div>
+                            <div class="sim-stack-seg" id="seg-fees" style="background: #9b59b6; width: 0%;"></div>
+                            <div class="sim-stack-seg" id="seg-profit" style="background: #2ecc71; width: 0%;"></div>
+                        </div>
+                        <div class="sim-legend" id="sim-legend"></div>
+                    </div>
+
+                    <!-- Funnel Visualization -->
+                    <div class="sim-card">
+                        <h3 class="sim-section-title">
+                            Funnel Flow (Clicks &rarr; Delivered)
+                            <span class="meta" id="out-funnel-rate">Net conv: 0.00%</span>
+                        </h3>
+                        <div class="sim-funnel">
+                            <div class="sim-funnel-row">
+                                <span style="color: var(--text-muted);">Link Clicks</span>
+                                <div class="sim-funnel-track"><div class="sim-funnel-fill" style="width: 100%; background: rgba(212,175,55,0.45);"></div></div>
+                                <span class="sim-funnel-num" id="fun-clicks">0</span>
+                            </div>
+                            <div class="sim-funnel-row">
+                                <span style="color: var(--text-muted);">Landing Views</span>
+                                <div class="sim-funnel-track"><div class="sim-funnel-fill" id="fun-lpv-bar" style="width: 82%; background: rgba(212,175,55,0.7);"></div></div>
+                                <span class="sim-funnel-num" id="fun-lpv">0</span>
+                            </div>
+                            <div class="sim-funnel-row">
+                                <span style="color: var(--text-muted);">Gross Orders</span>
+                                <div class="sim-funnel-track"><div class="sim-funnel-fill" id="fun-gross-bar" style="width: 12%; background: #D4AF37;"></div></div>
+                                <span class="sim-funnel-num" id="fun-gross">0</span>
+                            </div>
+                            <div class="sim-funnel-row">
+                                <span style="color: var(--text-color); font-weight: 600;">Delivered</span>
+                                <div class="sim-funnel-track"><div class="sim-funnel-fill" id="fun-del-bar" style="width: 10%; background: #2ecc71;"></div></div>
+                                <span class="sim-funnel-num sim-green" id="fun-del">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What-If Optimization Levers -->
+                    <div class="sim-card">
+                        <h3 class="sim-section-title">
+                            What-If Profit Levers
+                            <span class="meta">Extra Monthly Net Profit</span>
+                        </h3>
+                        <div class="sim-levers">
+                            <div class="sim-lever-card">
+                                <span class="sim-lever-title">If CPC Drops 20%</span>
+                                <span class="sim-lever-gain sim-green" id="lev-cpc-gain">+$0</span>
+                                <span style="font-size: 0.72rem; color: var(--text-darker);">Better ad hooks &amp; CTR</span>
+                                <div class="sim-lever-bar-bg"><div class="sim-lever-bar-fill" id="lev-cpc-bar" style="width: 0%;"></div></div>
+                            </div>
+                            <div class="sim-lever-card">
+                                <span class="sim-lever-title">If CVR Rises +25%</span>
+                                <span class="sim-lever-gain sim-green" id="lev-cvr-gain">+$0</span>
+                                <span style="font-size: 0.72rem; color: var(--text-darker);">Stronger offer &amp; page speed</span>
+                                <div class="sim-lever-bar-bg"><div class="sim-lever-bar-fill" id="lev-cvr-bar" style="width: 0%;"></div></div>
+                            </div>
+                            <div class="sim-lever-card">
+                                <span class="sim-lever-title">If Returns Drop 5 pts</span>
+                                <span class="sim-lever-gain sim-green" id="lev-ret-gain">+$0</span>
+                                <span style="font-size: 0.72rem; color: var(--text-darker);">CAPI Delivered + order confirm</span>
+                                <div class="sim-lever-bar-bg"><div class="sim-lever-bar-fill" id="lev-ret-bar" style="width: 0%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Coach Diagnosis -->
+                    <div class="calc-coach-tip" id="sim-coach-tip" style="margin-bottom: 0;">
+                        <p>Loading profit diagnostics...</p>
+                    </div>
+
+                    <!-- Full Monthly P&L Ledger -->
+                    <div class="sim-card">
+                        <h3 class="sim-section-title">
+                            Itemized Monthly P&amp;L Ledger
+                            <span class="meta">Accounting View</span>
+                        </h3>
+                        <table class="sim-ledger" id="sim-ledger">
+                            <tbody>
+                                <tr class="sim-ledger-sub"><td colspan="2">Revenue &amp; Returns</td></tr>
+                                <tr><td>Gross Placed Revenue</td><td id="pl-gross-rev">$0</td></tr>
+                                <tr><td>Less: Returned / RTO Orders Revenue</td><td id="pl-lost-rev" class="sim-red">-$0</td></tr>
+                                <tr><td><strong>Net Delivered Revenue</strong></td><td id="pl-del-rev" class="sim-gold"><strong>$0</strong></td></tr>
+
+                                <tr class="sim-ledger-sub"><td colspan="2">Acquisition &amp; Direct Costs</td></tr>
+                                <tr><td>Ad Spend</td><td id="pl-ad-spend">-$0</td></tr>
+                                <tr><td>Ad Platform Tax / FX Buffer</td><td id="pl-ad-tax">-$0</td></tr>
+                                <tr><td>COGS (on delivered orders)</td><td id="pl-cogs">-$0</td></tr>
+                                <tr><td>Outbound Shipping (all dispatched orders)</td><td id="pl-ship-out">-$0</td></tr>
+                                <tr><td>Reverse Courier / Return Fees</td><td id="pl-ship-ret">-$0</td></tr>
+                                <tr><td>Packaging &amp; Handling</td><td id="pl-pack">-$0</td></tr>
+                                <tr><td>Payment Gateway / COD Fees</td><td id="pl-gateway">-$0</td></tr>
+                                <tr><td>Fixed Monthly Overhead / Agency</td><td id="pl-fixed">-$0</td></tr>
+
+                                <tr class="sim-ledger-total"><td>First-Order Net Profit</td><td id="pl-net-profit">$0</td></tr>
+                                <tr><td>+ Est. 90-Day Repeat Buyer Profit</td><td id="pl-repeat-profit" class="sim-green">+$0</td></tr>
+                                <tr class="sim-ledger-total"><td>Projected 90-Day Total Profit</td><td id="pl-ltv-profit" class="sim-gold">$0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Actions & CTAs -->
+                    <div class="sim-actions">
+                        <button type="button" id="btn-share-sim" class="sim-action-btn">Share Link</button>
+                        <button type="button" id="btn-export-sim" class="sim-action-btn">Export TXT</button>
+                        <button type="button" id="btn-export-csv" class="sim-action-btn">Export CSV</button>
+                        <a href="contact.html" class="sim-action-btn" style="text-align: center; text-decoration: none; background: var(--gold); color: #0a0a0a;">Audit With Affan</a>
                     </div>
                 </div>
 
@@ -390,16 +1299,17 @@
     <!-- Strategic Consulting Teaser Section -->
     <section class="consulting-teaser" style="background: var(--black);">
         <div class="section-header">
-            <span class="section-subtitle">Consultation</span>
-            <h2 class="section-title">Scale-Architect Strategy Consultations</h2>
+            <span class="section-subtitle">Next Step</span>
+            <h2 class="section-title">Turn These Projections Into Real Delivered Profit</h2>
         </div>
         <div class="about-content" style="max-width: 900px; margin: 0 auto; text-align: center; flex-direction: column;">
-            <p style="color: #ccc; line-height: 1.8; margin-bottom: 2rem;">
-                No campaign simulator can substitute human strategic intuition. To help you scale your results, we analyze campaign variables, identify tracking discrepancies, audit ad pixels, map micro-conversions, and engineer high-CTR vertical creative assets during a custom 1:1 consultation.
+            <p style="color: var(--text-sub); line-height: 1.8; margin-bottom: 2rem;">
+                Models reveal your profit leaks — execution fixes them. Work with <strong>Muhammad Affan Khan (Affan Runs Ads)</strong> to audit your Pixel &amp; CAPI tracking, cut COD return rates, test high-CTR creative hooks, and scale profitably above Break-Even ROAS.
             </p>
-            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;">
-                <a href="contact.html" class="btn btn-primary btn-shimmer">Request Free Strategy Audit</a>
-                <a href="services.html" class="btn">View Marketing Services</a>
+            <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center;">
+                <a href="contact.html" class="btn btn-primary btn-shimmer">Request Strategy Audit</a>
+                <a href="services.html" class="btn">View Packages</a>
+                <a href="blog-what-is-a-good-roas-ecommerce.html" class="btn">Read ROAS Guide</a>
             </div>
         </div>
     </section>
@@ -416,6 +1326,8 @@
                 <a href="case-studies.html">Case Studies</a>
                 <a href="simulator.html">Simulator</a>
                 <a href="mentorship.html">Mentorship</a>
+                <a href="testimonials.html">Testimonials</a>
+                <a href="blog.html">Blog</a>
                 <a href="contact.html">Contact</a>
             </div>
             <div class="social-icons">
@@ -426,332 +1338,680 @@
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
+    <div class="sim-toast" id="sim-toast" role="status" aria-live="polite"></div>
     <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
     <script>
-        // Specific Interactive Simulation presets logic for the brand-new simulator page
         document.addEventListener('DOMContentLoaded', () => {
+            const $ = (id) => document.getElementById(id);
+
             let activePlatform = 'meta';
             let activeModel = 'ecommerce';
+            let activeCurrency = localStorage.getItem('country') === 'pakistan' ? 'pakistan' : 'usa';
 
-            // Selected platforms and business models
-            const platformBtns = document.querySelectorAll('button[data-platform]');
-            const modelBtns = document.querySelectorAll('button[data-model]');
-
-            // Synced elements
-            const simBudgetRange = document.getElementById('sim-budget-range');
-            const simBudgetNum = document.getElementById('sim-budget');
-            const simCpcRange = document.getElementById('sim-cpc-range');
-            const simCpcNum = document.getElementById('sim-cpc');
-            const simConvRange = document.getElementById('sim-conv-range');
-            const simConvNum = document.getElementById('sim-conv');
-            const simAovRange = document.getElementById('sim-aov-range');
-            const simAovNum = document.getElementById('sim-aov');
-            const simMarginRange = document.getElementById('sim-margin-range');
-            const simMarginNum = document.getElementById('sim-margin');
-
-            // Presets benchmarks for [Platform][BusinessModel]
-            const presets = {
-                meta: {
-                    ecommerce: { cpc: 0.85, conv: 2.2, aov: 75, margin: 30, cpcPkr: 20, aovPkr: 4500 },
-                    saas: { cpc: 1.50, conv: 3.5, aov: 120, margin: 15, cpcPkr: 45, aovPkr: 8500 },
-                    infoproduct: { cpc: 0.45, conv: 4.8, aov: 27, margin: 10, cpcPkr: 12, aovPkr: 1800 },
-                    leads: { cpc: 1.80, conv: 6.2, aov: 350, margin: 40, cpcPkr: 50, aovPkr: 25000 }
+            // Currency-specific slider bounds
+            const BOUNDS = {
+                usa: {
+                    sym: '$',
+                    code: 'USD',
+                    budget: { min: 500, max: 100000, step: 500, minLabel: '$500', maxLabel: '$100,000' },
+                    cpc: { min: 0.1, max: 5, step: 0.05, minLabel: '$0.10', maxLabel: '$5.00' },
+                    aov: { min: 10, max: 1000, step: 5, minLabel: '$10', maxLabel: '$1,000' },
+                    ship: { min: 0, max: 40, step: 0.5, minLabel: '$0', maxLabel: '$40' },
+                    retfee: { min: 0, max: 40, step: 0.5, minLabel: '$0', maxLabel: '$40' },
+                    pack: { min: 0, max: 20, step: 0.5, minLabel: '$0', maxLabel: '$20' },
+                    fixed: { min: 0, max: 5000, step: 50, minLabel: '$0', maxLabel: '$5,000' },
+                    target: { min: 0, max: 50000, step: 250, minLabel: '$0', maxLabel: '$50,000' },
                 },
-                google: {
-                    ecommerce: { cpc: 1.20, conv: 2.8, aov: 85, margin: 30, cpcPkr: 30, aovPkr: 5000 },
-                    saas: { cpc: 2.80, conv: 4.5, aov: 150, margin: 15, cpcPkr: 85, aovPkr: 12000 },
-                    infoproduct: { cpc: 0.70, conv: 5.5, aov: 35, margin: 10, cpcPkr: 20, aovPkr: 25000 },
-                    leads: { cpc: 3.20, conv: 8.0, aov: 400, margin: 40, cpcPkr: 95, aovPkr: 30000 }
-                },
-                tiktok: {
-                    ecommerce: { cpc: 0.40, conv: 1.5, aov: 45, margin: 35, cpcPkr: 10, aovPkr: 3000 },
-                    saas: { cpc: 0.90, conv: 2.0, aov: 80, margin: 20, cpcPkr: 25, aovPkr: 6000 },
-                    infoproduct: { cpc: 0.25, conv: 3.2, aov: 19, margin: 12, cpcPkr: 6, aovPkr: 1200 },
-                    leads: { cpc: 0.95, conv: 4.2, aov: 250, margin: 45, cpcPkr: 25, aovPkr: 18000 }
-                },
-                youtube: {
-                    ecommerce: { cpc: 0.95, conv: 1.9, aov: 90, margin: 30, cpcPkr: 25, aovPkr: 6000 },
-                    saas: { cpc: 2.20, conv: 3.8, aov: 180, margin: 15, cpcPkr: 65, aovPkr: 15000 },
-                    infoproduct: { cpc: 0.60, conv: 4.0, aov: 49, margin: 10, cpcPkr: 18, aovPkr: 3500 },
-                    leads: { cpc: 2.50, conv: 5.8, aov: 450, margin: 40, cpcPkr: 75, aovPkr: 35000 }
+                pakistan: {
+                    sym: 'Rs ',
+                    code: 'PKR',
+                    budget: { min: 10000, max: 5000000, step: 10000, minLabel: 'Rs 10K', maxLabel: 'Rs 5M' },
+                    cpc: { min: 1, max: 150, step: 1, minLabel: 'Rs 1', maxLabel: 'Rs 150' },
+                    aov: { min: 500, max: 50000, step: 100, minLabel: 'Rs 500', maxLabel: 'Rs 50K' },
+                    ship: { min: 0, max: 1000, step: 25, minLabel: 'Rs 0', maxLabel: 'Rs 1,000' },
+                    retfee: { min: 0, max: 1000, step: 25, minLabel: 'Rs 0', maxLabel: 'Rs 1,000' },
+                    pack: { min: 0, max: 500, step: 10, minLabel: 'Rs 0', maxLabel: 'Rs 500' },
+                    fixed: { min: 0, max: 500000, step: 5000, minLabel: 'Rs 0', maxLabel: 'Rs 500K' },
+                    target: { min: 0, max: 2000000, step: 25000, minLabel: 'Rs 0', maxLabel: 'Rs 2M' },
                 }
             };
 
-            function applyPreset() {
-                const config = presets[activePlatform][activeModel];
-                const activeCountry = localStorage.getItem('country') || 'usa';
+            // Platform x Business Model Presets
+            const MODEL_DEFAULTS = {
+                ecommerce:   { lpv: 82, ret: 6,  cogs: 30, shipU: 5,  shipP: 220, retfeeU: 6,  retfeeP: 180, packU: 1.5, packP: 80,  gw: 2.9, repeat: 20, taxU: 0, taxP: 5, fixedU: 300, fixedP: 35000, targetU: 5000, targetP: 300000, budgetU: 10000, budgetP: 300000 },
+                cod:         { lpv: 78, ret: 22, cogs: 32, shipU: 6,  shipP: 250, retfeeU: 5,  retfeeP: 200, packU: 1.5, packP: 75,  gw: 2.5, repeat: 15, taxU: 0, taxP: 5, fixedU: 300, fixedP: 30000, targetU: 4000, targetP: 250000, budgetU: 8000,  budgetP: 350000 },
+                saas:        { lpv: 85, ret: 5,  cogs: 15, shipU: 0,  shipP: 0,   retfeeU: 0,  retfeeP: 0,   packU: 0,   packP: 0,   gw: 2.9, repeat: 60, taxU: 0, taxP: 5, fixedU: 500, fixedP: 50000, targetU: 8000, targetP: 400000, budgetU: 12000, budgetP: 400000 },
+                infoproduct: { lpv: 86, ret: 4,  cogs: 8,  shipU: 0,  shipP: 0,   retfeeU: 0,  retfeeP: 0,   packU: 0,   packP: 0,   gw: 3.2, repeat: 25, taxU: 0, taxP: 5, fixedU: 200, fixedP: 20000, targetU: 5000, targetP: 250000, budgetU: 5000,  budgetP: 150000 },
+                leads:       { lpv: 80, ret: 10, cogs: 35, shipU: 0,  shipP: 0,   retfeeU: 0,  retfeeP: 0,   packU: 0,   packP: 0,   gw: 2.0, repeat: 30, taxU: 0, taxP: 5, fixedU: 400, fixedP: 40000, targetU: 6000, targetP: 350000, budgetU: 8000,  budgetP: 250000 }
+            };
 
-                if (activeCountry === 'pakistan') {
-                    simCpcNum.value = config.cpcPkr;
-                    simCpcRange.value = config.cpcPkr;
-
-                    simAovNum.value = config.aovPkr;
-                    simAovRange.value = config.aovPkr;
-                } else {
-                    simCpcNum.value = config.cpc;
-                    simCpcRange.value = config.cpc;
-
-                    simAovNum.value = config.aov;
-                    simAovRange.value = config.aov;
+            const PLATFORM_PRESETS = {
+                meta: {
+                    ecommerce:   { cpc: 0.85, conv: 2.2, aov: 75,  cpcPkr: 20, aovPkr: 4500 },
+                    cod:         { cpc: 0.65, conv: 2.8, aov: 60,  cpcPkr: 16, aovPkr: 3800 },
+                    saas:        { cpc: 1.50, conv: 3.5, aov: 120, cpcPkr: 45, aovPkr: 8500 },
+                    infoproduct: { cpc: 0.45, conv: 4.8, aov: 27,  cpcPkr: 12, aovPkr: 1800 },
+                    leads:       { cpc: 1.80, conv: 6.2, aov: 350, cpcPkr: 50, aovPkr: 25000 }
+                },
+                google: {
+                    ecommerce:   { cpc: 1.20, conv: 2.8, aov: 85,  cpcPkr: 30, aovPkr: 5000 },
+                    cod:         { cpc: 1.00, conv: 3.0, aov: 65,  cpcPkr: 26, aovPkr: 4200 },
+                    saas:        { cpc: 2.80, conv: 4.5, aov: 150, cpcPkr: 85, aovPkr: 12000 },
+                    infoproduct: { cpc: 0.70, conv: 5.5, aov: 35,  cpcPkr: 20, aovPkr: 2500 },
+                    leads:       { cpc: 3.20, conv: 8.0, aov: 400, cpcPkr: 95, aovPkr: 30000 }
+                },
+                tiktok: {
+                    ecommerce:   { cpc: 0.40, conv: 1.5, aov: 45,  cpcPkr: 10, aovPkr: 3000 },
+                    cod:         { cpc: 0.32, conv: 2.0, aov: 40,  cpcPkr: 8,  aovPkr: 2800 },
+                    saas:        { cpc: 0.90, conv: 2.0, aov: 80,  cpcPkr: 25, aovPkr: 6000 },
+                    infoproduct: { cpc: 0.25, conv: 3.2, aov: 19,  cpcPkr: 6,  aovPkr: 1200 },
+                    leads:       { cpc: 0.95, conv: 4.2, aov: 250, cpcPkr: 25, aovPkr: 18000 }
+                },
+                youtube: {
+                    ecommerce:   { cpc: 0.95, conv: 1.9, aov: 90,  cpcPkr: 25, aovPkr: 6000 },
+                    cod:         { cpc: 0.80, conv: 2.2, aov: 70,  cpcPkr: 20, aovPkr: 4800 },
+                    saas:        { cpc: 2.20, conv: 3.8, aov: 180, cpcPkr: 65, aovPkr: 15000 },
+                    infoproduct: { cpc: 0.60, conv: 4.0, aov: 49,  cpcPkr: 18, aovPkr: 3500 },
+                    leads:       { cpc: 2.50, conv: 5.8, aov: 450, cpcPkr: 75, aovPkr: 35000 }
                 }
+            };
 
-                simConvNum.value = config.conv;
-                simConvRange.value = config.conv;
+            const FIELDS = [
+                'budget', 'cpc', 'lpv', 'conv', 'aov',
+                'return', 'margin', 'ship', 'retfee', 'pack', 'gateway',
+                'adtax', 'fixed', 'repeat', 'target'
+            ];
 
-                simMarginNum.value = config.margin;
-                simMarginRange.value = config.margin;
+            const MODEL_NAMES = {
+                ecommerce: 'E-Commerce',
+                cod: 'COD E-Commerce',
+                saas: 'B2B SaaS',
+                infoproduct: 'Info Products',
+                leads: 'Local Leads'
+            };
 
-                calculateSimulator();
+            const PLATFORM_NAMES = {
+                meta: 'Meta Ads',
+                google: 'Google Ads',
+                tiktok: 'TikTok Ads',
+                youtube: 'YouTube Ads'
+            };
+
+            function syncRangeFill(rangeEl) {
+                if (!rangeEl) return;
+                rangeEl.style.setProperty('--attr-min', rangeEl.min || 0);
+                rangeEl.style.setProperty('--attr-max', rangeEl.max || 100);
+                rangeEl.style.setProperty('--control-value', rangeEl.value);
             }
 
-            // Platform click triggers
-            platformBtns.forEach(btn => {
+            function setFieldVal(key, val) {
+                const numEl = $(`sim-${key}`);
+                const rngEl = $(`sim-${key}-range`);
+                if (numEl) numEl.value = val;
+                if (rngEl) {
+                    const mn = parseFloat(rngEl.min);
+                    const mx = parseFloat(rngEl.max);
+                    rngEl.value = Math.min(Math.max(val, mn), mx);
+                    syncRangeFill(rngEl);
+                }
+            }
+
+            function applyCurrencyBounds() {
+                const b = BOUNDS[activeCurrency];
+                document.querySelectorAll('[data-currency-sym]').forEach(el => el.textContent = b.sym);
+                ['budget', 'cpc', 'aov', 'ship', 'retfee', 'pack', 'fixed', 'target'].forEach(key => {
+                    const rng = $(`sim-${key}-range`);
+                    if (rng && b[key]) {
+                        rng.min = b[key].min;
+                        rng.max = b[key].max;
+                        rng.step = b[key].step;
+                    }
+                    const mnL = $(`bound-${key}-min`);
+                    const mxL = $(`bound-${key}-max`);
+                    if (mnL && b[key]) mnL.textContent = b[key].minLabel;
+                    if (mxL && b[key]) mxL.textContent = b[key].maxLabel;
+                });
+                document.querySelectorAll('[data-sim-currency]').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.simCurrency === activeCurrency);
+                });
+            }
+
+            function applyPreset() {
+                applyCurrencyBounds();
+                const pp = PLATFORM_PRESETS[activePlatform][activeModel];
+                const md = MODEL_DEFAULTS[activeModel];
+                const isPk = activeCurrency === 'pakistan';
+
+                setFieldVal('budget', isPk ? md.budgetP : md.budgetU);
+                setFieldVal('cpc', isPk ? pp.cpcPkr : pp.cpc);
+                setFieldVal('lpv', md.lpv);
+                setFieldVal('conv', pp.conv);
+                setFieldVal('aov', isPk ? pp.aovPkr : pp.aov);
+                setFieldVal('return', md.ret);
+                setFieldVal('margin', md.cogs);
+                setFieldVal('ship', isPk ? md.shipP : md.shipU);
+                setFieldVal('retfee', isPk ? md.retfeeP : md.retfeeU);
+                setFieldVal('pack', isPk ? md.packP : md.packU);
+                setFieldVal('gateway', md.gw);
+                setFieldVal('adtax', isPk ? md.taxP : md.taxU);
+                setFieldVal('fixed', isPk ? md.fixedP : md.fixedU);
+                setFieldVal('repeat', md.repeat);
+                setFieldVal('target', isPk ? md.targetP : md.targetU);
+
+                const badge = $('sim-preset-badge');
+                if (badge) badge.textContent = `${PLATFORM_NAMES[activePlatform]} • ${MODEL_NAMES[activeModel]}`;
+                calculate();
+            }
+
+            function showToast(msg) {
+                const toast = $('sim-toast');
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toast._tid);
+                toast._tid = setTimeout(() => toast.classList.remove('show'), 2200);
+            }
+
+            function fmtMoney(val, showSign = false) {
+                const neg = val < 0;
+                const abs = Math.abs(Math.round(val));
+                const formatted = activeCurrency === 'pakistan'
+                    ? 'Rs ' + abs.toLocaleString('en-US')
+                    : '$' + abs.toLocaleString('en-US');
+                if (neg) return '-' + formatted;
+                return showSign && abs > 0 ? '+' + formatted : formatted;
+            }
+
+            function fmtCpa(val) {
+                if (!isFinite(val) || val <= 0) return activeCurrency === 'pakistan' ? 'Rs 0' : '$0.00';
+                return activeCurrency === 'pakistan'
+                    ? 'Rs ' + Math.round(val).toLocaleString('en-US')
+                    : '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function readState() {
+                const s = {};
+                FIELDS.forEach(k => {
+                    s[k] = parseFloat($(`sim-${k}`).value) || 0;
+                });
+                s.cpc = Math.max(s.cpc, 0.01);
+                s.lpv = Math.min(Math.max(s.lpv, 1), 100);
+                s.return = Math.min(Math.max(s.return, 0), 95);
+                return s;
+            }
+
+            // Pure accounting engine (used for base & sensitivity what-ifs)
+            function computeMetrics(s) {
+                const clicks = s.budget / s.cpc;
+                const lpvs = clicks * (s.lpv / 100);
+                const grossOrders = lpvs * (s.conv / 100);
+                const retFrac = s.return / 100;
+                const returnedOrders = grossOrders * retFrac;
+                const deliveredOrders = grossOrders - returnedOrders;
+
+                const grossRevenue = grossOrders * s.aov;
+                const lostRevenue = returnedOrders * s.aov;
+                const deliveredRevenue = deliveredOrders * s.aov;
+
+                const adTaxCost = s.budget * (s.adtax / 100);
+                const totalAdCost = s.budget + adTaxCost;
+                const cogsTotal = deliveredRevenue * (s.margin / 100);
+                const shipOutTotal = grossOrders * s.ship;
+                const shipRetTotal = returnedOrders * s.retfee;
+                const packTotal = grossOrders * s.pack;
+                const gatewayTotal = deliveredRevenue * (s.gateway / 100);
+
+                const totalVariableCost = cogsTotal + shipOutTotal + shipRetTotal + packTotal + gatewayTotal;
+                const netProfit = deliveredRevenue - totalAdCost - totalVariableCost - s.fixed;
+
+                const grossRoas = s.budget > 0 ? grossRevenue / s.budget : 0;
+                const deliveredRoas = s.budget > 0 ? deliveredRevenue / s.budget : 0;
+                const cpaGross = grossOrders > 0 ? s.budget / grossOrders : 0;
+                const cpaDelivered = deliveredOrders > 0 ? s.budget / deliveredOrders : 0;
+                const netMargin = deliveredRevenue > 0 ? (netProfit / deliveredRevenue) * 100 : 0;
+                const totalRoi = (totalAdCost + s.fixed) > 0 ? (netProfit / (totalAdCost + s.fixed)) * 100 : 0;
+
+                // Exact unit economics per placed order
+                const cmPerPlacedOrder =
+                    (1 - retFrac) * s.aov * (1 - (s.margin + s.gateway) / 100) -
+                    s.ship - s.pack - retFrac * s.retfee;
+                const taxMult = 1 + s.adtax / 100;
+                const maxAllowableCpa = cmPerPlacedOrder / taxMult;
+                const breakevenRoas = cmPerPlacedOrder > 0 ? (s.aov * taxMult) / cmPerPlacedOrder : Infinity;
+
+                // 90-day repeat buyer LTV profit (no extra ad spend)
+                const repeatOrders = deliveredOrders * (s.repeat / 100);
+                const repeatContributionPerOrder = s.aov * (1 - (s.margin + s.gateway) / 100) - s.ship - s.pack;
+                const repeatProfit = repeatOrders * repeatContributionPerOrder;
+                const ltvProfit = netProfit + repeatProfit;
+
+                // Profit per $1 of ad spend (for reverse target-profit spend calculation)
+                const placedOrdersPerDollar = (s.lpv / 100) * (s.conv / 100) / s.cpc;
+                const netContributionPerAdDollar = placedOrdersPerDollar * cmPerPlacedOrder - taxMult;
+                const requiredSpend = netContributionPerAdDollar > 0
+                    ? (s.target + s.fixed) / netContributionPerAdDollar
+                    : Infinity;
+
+                return {
+                    clicks, lpvs, grossOrders, returnedOrders, deliveredOrders,
+                    grossRevenue, lostRevenue, deliveredRevenue,
+                    adTaxCost, totalAdCost, cogsTotal, shipOutTotal, shipRetTotal,
+                    packTotal, gatewayTotal, netProfit,
+                    grossRoas, deliveredRoas, cpaGross, cpaDelivered,
+                    netMargin, totalRoi, cmPerPlacedOrder, maxAllowableCpa,
+                    breakevenRoas, repeatOrders, repeatProfit, ltvProfit, requiredSpend
+                };
+            }
+
+            let lastSnapshot = null;
+
+            function calculate() {
+                const s = readState();
+                const m = computeMetrics(s);
+                lastSnapshot = { s, m };
+
+                // Hero KPIs
+                const npEl = $('out-net-profit');
+                npEl.textContent = fmtMoney(m.netProfit, true);
+                npEl.className = 'sim-kpi-val ' + (m.netProfit >= 0 ? 'sim-green' : 'sim-red');
+                $('out-net-margin').textContent = `Net Margin: ${m.netMargin.toFixed(1)}% • ROI on Spend: ${m.totalRoi.toFixed(0)}%`;
+
+                $('out-del-roas').textContent = m.deliveredRoas.toFixed(2) + 'x';
+                $('out-gross-roas').textContent = `Platform ROAS: ${m.grossRoas.toFixed(2)}x`;
+
+                $('out-be-roas').textContent = isFinite(m.breakevenRoas) ? m.breakevenRoas.toFixed(2) + 'x' : '∞';
+                $('out-max-cpa').textContent = m.maxAllowableCpa > 0
+                    ? `Max CPA: ${fmtCpa(m.maxAllowableCpa)}`
+                    : 'Negative unit margin!';
+
+                const ltvEl = $('out-ltv-profit');
+                ltvEl.textContent = fmtMoney(m.ltvProfit, true);
+                ltvEl.className = 'sim-kpi-val ' + (m.ltvProfit >= 0 ? 'sim-green' : 'sim-red');
+                $('out-ltv-sub').textContent = `With ${s.repeat}% repeat orders`;
+
+                $('out-cpa-del').textContent = fmtCpa(m.cpaDelivered);
+                $('out-cpa-gross').textContent = `Gross CPA: ${fmtCpa(m.cpaGross)}`;
+
+                $('out-del-rev').textContent = fmtMoney(m.deliveredRevenue);
+                $('out-lost-rev').textContent = `Lost to returns: ${fmtMoney(m.lostRevenue)}`;
+
+                $('out-del-orders').textContent = Math.round(m.deliveredOrders).toLocaleString();
+                $('out-ret-orders').textContent = `${Math.round(m.returnedOrders).toLocaleString()} returned (${s.return}%)`;
+
+                // Scale meter
+                const meterFill = $('simEfficiencyBar');
+                const healthLabel = $('out-health-label');
+                let meterPct = 8;
+                if (!isFinite(m.breakevenRoas)) {
+                    meterPct = 5;
+                    meterFill.style.background = '#e74c3c';
+                    healthLabel.textContent = 'Fix Unit Economics';
+                } else {
+                    meterPct = Math.min(Math.max((m.grossRoas / (m.breakevenRoas * 1.9)) * 100, 6), 100);
+                    if (m.netProfit < 0) {
+                        meterFill.style.background = 'linear-gradient(90deg, #e74c3c, #f39c12)';
+                        healthLabel.textContent = 'Losing Money';
+                    } else if (m.grossRoas < m.breakevenRoas * 1.35) {
+                        meterFill.style.background = 'linear-gradient(90deg, #f39c12, #D4AF37)';
+                        healthLabel.textContent = 'Thin Margin — Optimize';
+                    } else {
+                        meterFill.style.background = 'linear-gradient(90deg, #D4AF37, #2ecc71)';
+                        healthLabel.textContent = 'Ready to Scale';
+                    }
+                }
+                meterFill.style.width = meterPct + '%';
+
+                // Reverse target profit spend
+                $('out-target-label').textContent = fmtMoney(s.target);
+                $('out-required-spend').textContent = isFinite(m.requiredSpend) && m.requiredSpend > 0
+                    ? fmtMoney(m.requiredSpend) + ' / mo'
+                    : 'Raise AOV / CVR or cut returns first';
+
+                // Stacked cost breakdown bar (% of delivered revenue, or total costs if unprofitable)
+                const adsSum = m.totalAdCost;
+                const shipSum = m.shipOutTotal + m.shipRetTotal + m.packTotal;
+                const feesSum = m.gatewayTotal + s.fixed;
+                const profitPos = Math.max(m.netProfit, 0);
+                const denom = Math.max(m.deliveredRevenue, adsSum + m.cogsTotal + shipSum + feesSum + profitPos, 1);
+
+                $('seg-ads').style.width = ((adsSum / denom) * 100).toFixed(1) + '%';
+                $('seg-cogs').style.width = ((m.cogsTotal / denom) * 100).toFixed(1) + '%';
+                $('seg-ship').style.width = ((shipSum / denom) * 100).toFixed(1) + '%';
+                $('seg-fees').style.width = ((feesSum / denom) * 100).toFixed(1) + '%';
+                $('seg-profit').style.width = ((profitPos / denom) * 100).toFixed(1) + '%';
+                $('out-stack-title').textContent = activeCurrency === 'pakistan'
+                    ? 'Where Every Collected Rupee Goes'
+                    : 'Where Every Collected Dollar Goes';
+                $('out-stack-meta').textContent = m.deliveredRevenue > 0
+                    ? `Costs: ${(((adsSum + m.cogsTotal + shipSum + feesSum) / m.deliveredRevenue) * 100).toFixed(0)}% of Rev`
+                    : 'No Revenue';
+
+                $('sim-legend').innerHTML = [
+                    ['#3498db', 'Ads + Tax', adsSum],
+                    ['#D4AF37', 'COGS', m.cogsTotal],
+                    ['#e67e22', 'Ship, RTO & Pack', shipSum],
+                    ['#9b59b6', 'Fees & Fixed', feesSum],
+                    ['#2ecc71', 'Net Profit', m.netProfit]
+                ].map(([color, label, val]) => {
+                    const pct = m.deliveredRevenue > 0 ? ((val / m.deliveredRevenue) * 100).toFixed(1) + '%' : '0%';
+                    return `<div class="sim-legend-item"><span class="sim-dot" style="background:${color};"></span><span>${label}: <strong>${fmtMoney(val)}</strong> (${pct})</span></div>`;
+                }).join('');
+
+                // Funnel bars
+                const safeClicks = Math.max(m.clicks, 1);
+                $('fun-clicks').textContent = Math.round(m.clicks).toLocaleString();
+                $('fun-lpv').textContent = Math.round(m.lpvs).toLocaleString();
+                $('fun-gross').textContent = Math.round(m.grossOrders).toLocaleString();
+                $('fun-del').textContent = Math.round(m.deliveredOrders).toLocaleString();
+                $('fun-lpv-bar').style.width = ((m.lpvs / safeClicks) * 100).toFixed(1) + '%';
+                $('fun-gross-bar').style.width = Math.max((m.grossOrders / safeClicks) * 100, m.grossOrders > 0 ? 3 : 0).toFixed(1) + '%';
+                $('fun-del-bar').style.width = Math.max((m.deliveredOrders / safeClicks) * 100, m.deliveredOrders > 0 ? 2.5 : 0).toFixed(1) + '%';
+                const netConv = m.clicks > 0 ? (m.deliveredOrders / m.clicks) * 100 : 0;
+                $('out-funnel-rate').textContent = `Click → Delivered: ${netConv.toFixed(2)}%`;
+
+                // What-If Levers
+                const mCpc = computeMetrics({ ...s, cpc: Math.max(s.cpc * 0.8, 0.01) });
+                const mCvr = computeMetrics({ ...s, conv: s.conv * 1.25 });
+                const mRet = computeMetrics({ ...s, return: Math.max(s.return - 5, 0) });
+
+                const gainCpc = mCpc.netProfit - m.netProfit;
+                const gainCvr = mCvr.netProfit - m.netProfit;
+                const gainRet = mRet.netProfit - m.netProfit;
+                const maxGain = Math.max(gainCpc, gainCvr, gainRet, 1);
+
+                $('lev-cpc-gain').textContent = fmtMoney(gainCpc, true);
+                $('lev-cvr-gain').textContent = fmtMoney(gainCvr, true);
+                $('lev-ret-gain').textContent = s.return === 0 ? 'Already 0%' : fmtMoney(gainRet, true);
+                $('lev-cpc-bar').style.width = Math.max((gainCpc / maxGain) * 100, 0).toFixed(0) + '%';
+                $('lev-cvr-bar').style.width = Math.max((gainCvr / maxGain) * 100, 0).toFixed(0) + '%';
+                $('lev-ret-bar').style.width = s.return === 0 ? '0%' : Math.max((gainRet / maxGain) * 100, 0).toFixed(0) + '%';
+
+                // P&L Ledger
+                $('pl-gross-rev').textContent = fmtMoney(m.grossRevenue);
+                $('pl-lost-rev').textContent = m.lostRevenue > 0 ? '-' + fmtMoney(m.lostRevenue) : fmtMoney(0);
+                $('pl-del-rev').textContent = fmtMoney(m.deliveredRevenue);
+                $('pl-ad-spend').textContent = '-' + fmtMoney(s.budget);
+                $('pl-ad-tax').textContent = m.adTaxCost > 0 ? '-' + fmtMoney(m.adTaxCost) : fmtMoney(0);
+                $('pl-cogs').textContent = '-' + fmtMoney(m.cogsTotal);
+                $('pl-ship-out').textContent = m.shipOutTotal > 0 ? '-' + fmtMoney(m.shipOutTotal) : fmtMoney(0);
+                $('pl-ship-ret').textContent = m.shipRetTotal > 0 ? '-' + fmtMoney(m.shipRetTotal) : fmtMoney(0);
+                $('pl-pack').textContent = m.packTotal > 0 ? '-' + fmtMoney(m.packTotal) : fmtMoney(0);
+                $('pl-gateway').textContent = m.gatewayTotal > 0 ? '-' + fmtMoney(m.gatewayTotal) : fmtMoney(0);
+                $('pl-fixed').textContent = s.fixed > 0 ? '-' + fmtMoney(s.fixed) : fmtMoney(0);
+
+                const plNp = $('pl-net-profit');
+                plNp.textContent = fmtMoney(m.netProfit, true);
+                plNp.className = m.netProfit >= 0 ? 'sim-green' : 'sim-red';
+                $('pl-repeat-profit').textContent = fmtMoney(m.repeatProfit, true);
+                const plLtv = $('pl-ltv-profit');
+                plLtv.textContent = fmtMoney(m.ltvProfit, true);
+                plLtv.className = m.ltvProfit >= 0 ? 'sim-gold' : 'sim-red';
+
+                // Smart Coach Diagnostics — finds the single biggest profit leak!
+                const tipEl = $('sim-coach-tip');
+                let tipHtml = '';
+                let borderCol = 'rgba(212, 175, 55, 0.4)';
+                let bgCol = 'rgba(212, 175, 55, 0.04)';
+
+                if (!isFinite(m.breakevenRoas)) {
+                    tipHtml = `<p>🚨 <strong>Unit Economics Alert:</strong> Every placed order loses money before you spend a single ${activeCurrency === 'pakistan' ? 'rupee' : 'dollar'} on ads (return rate + shipping + COGS exceed your AOV). Raise AOV with bundles, cut COGS, or reduce returns below <strong>${Math.max(s.return - 10, 5)}%</strong> before scaling.</p>`;
+                    borderCol = 'rgba(231, 76, 60, 0.5)';
+                    bgCol = 'rgba(231, 76, 60, 0.05)';
+                } else if (s.return >= 18) {
+                    tipHtml = `<p>📦 <strong>Return / RTO Leak Detected:</strong> At <strong>${s.return}%</strong> returns, you are losing <strong>${fmtMoney(m.lostRevenue)}</strong> in revenue plus <strong>${fmtMoney(m.shipRetTotal)}</strong> in reverse courier fees every month. Cutting returns by just 5 percentage points adds <strong>${fmtMoney(gainRet, true)}/mo</strong> pure profit! <a href="blog-cod-return-rates-pakistan.html" style="color: var(--gold);">Read the COD Return-Rate Playbook →</a></p>`;
+                    borderCol = 'rgba(231, 76, 60, 0.45)';
+                    bgCol = 'rgba(231, 76, 60, 0.04)';
+                } else if (s.lpv < 72) {
+                    tipHtml = `<p>⚡ <strong>Page Speed Leak:</strong> Only <strong>${s.lpv}%</strong> of clicks become Landing Page Views — wasting <strong>${(100 - s.lpv).toFixed(0)}%</strong> of your ad spend before shoppers even see your offer. Compressing hero media and scripts can lift delivered profit fast.</p>`;
+                    borderCol = 'rgba(243, 156, 18, 0.5)';
+                    bgCol = 'rgba(243, 156, 18, 0.04)';
+                } else if (m.netProfit < 0) {
+                    const bestName = gainCvr >= gainCpc ? `lifting CVR to ${(s.conv * 1.25).toFixed(1)}% (+${fmtMoney(gainCvr)})` : `cutting CPC by 20% (+${fmtMoney(gainCpc)})`;
+                    tipHtml = `<p>🔴 <strong>Below Break-Even:</strong> Your Gross ROAS is <strong>${m.grossRoas.toFixed(2)}x</strong> vs. required Break-Even ROAS of <strong>${m.breakevenRoas.toFixed(2)}x</strong>. Your single fastest lever is <strong>${bestName}</strong>. Book an <a href="services.html" style="color: var(--gold);">Ad Account Audit</a> to pinpoint the fix.</p>`;
+                    borderCol = 'rgba(231, 76, 60, 0.45)';
+                    bgCol = 'rgba(231, 76, 60, 0.04)';
+                } else if (m.grossRoas >= m.breakevenRoas * 1.35) {
+                    tipHtml = `<p>🏆 <strong>Ready to Scale:</strong> Real delivered net profit is <strong>${fmtMoney(m.netProfit, true)}/mo</strong> (${m.netMargin.toFixed(1)}% margin, rising to <strong>${fmtMoney(m.ltvProfit, true)}</strong> with 90-day repeats). Max Allowable CPA is <strong>${fmtCpa(m.maxAllowableCpa)}</strong> — consider vertical 20% budget increases + horizontal creative testing!</p>`;
+                    borderCol = 'rgba(46, 204, 113, 0.45)';
+                    bgCol = 'rgba(46, 204, 113, 0.04)';
+                } else {
+                    tipHtml = `<p>🟡 <strong>Profitable With Room to Grow:</strong> You clear all costs at <strong>${fmtMoney(m.netProfit, true)}/mo</strong>. Highest-leverage move: <strong>${gainCvr >= gainCpc ? 'improve landing page CVR (+25% → ' + fmtMoney(gainCvr, true) + '/mo)' : 'lower CPC via fresh hooks (−20% → ' + fmtMoney(gainCpc, true) + '/mo)'}</strong>.</p>`;
+                }
+                tipEl.innerHTML = tipHtml;
+                tipEl.style.borderColor = borderCol;
+                tipEl.style.background = bgCol;
+            }
+
+            // Accessible Tabs wiring
+            const tabBtns = document.querySelectorAll('.sim-tab-btn');
+            const tabPanels = document.querySelectorAll('.sim-tab-panel');
+            tabBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    platformBtns.forEach(b => b.classList.remove('active'));
+                    tabBtns.forEach(b => b.setAttribute('aria-selected', 'false'));
+                    tabPanels.forEach(p => p.hidden = true);
+                    btn.setAttribute('aria-selected', 'true');
+                    $(btn.getAttribute('aria-controls')).hidden = false;
+                });
+            });
+
+            // Presets & Currency buttons
+            document.querySelectorAll('button[data-platform]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('button[data-platform]').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     activePlatform = btn.dataset.platform;
                     applyPreset();
                 });
             });
 
-            // Model click triggers
-            modelBtns.forEach(btn => {
+            document.querySelectorAll('button[data-model]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    modelBtns.forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('button[data-model]').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     activeModel = btn.dataset.model;
                     applyPreset();
                 });
             });
 
-            // Sync ranges & inputs
-            function setupSyncedInputs(rangeEl, numEl) {
-                rangeEl.addEventListener('input', () => {
-                    numEl.value = rangeEl.value;
-                    calculateSimulator();
+            document.querySelectorAll('button[data-sim-currency]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCurrency = btn.dataset.simCurrency;
+                    localStorage.setItem('country', activeCurrency);
+                    document.documentElement.setAttribute('data-country', activeCurrency);
+                    document.body.setAttribute('data-country', activeCurrency);
+                    const flag = $('nav-country-flag');
+                    const name = $('nav-country-name');
+                    if (flag) flag.textContent = activeCurrency === 'pakistan' ? '🇵🇰' : '🇺🇸';
+                    if (name) name.textContent = activeCurrency === 'pakistan' ? 'PKR' : 'USA';
+                    applyPreset();
                 });
-                numEl.addEventListener('input', () => {
-                    rangeEl.value = numEl.value;
-                    calculateSimulator();
+            });
+
+            // Sync all 15 range + number input pairs
+            FIELDS.forEach(key => {
+                const rng = $(`sim-${key}-range`);
+                const num = $(`sim-${key}`);
+                if (!rng || !num) return;
+                rng.addEventListener('input', () => {
+                    num.value = rng.value;
+                    syncRangeFill(rng);
+                    calculate();
                 });
-            }
+                num.addEventListener('input', () => {
+                    const mn = parseFloat(rng.min);
+                    const mx = parseFloat(rng.max);
+                    const v = parseFloat(num.value);
+                    if (!isNaN(v)) {
+                        rng.value = Math.min(Math.max(v, mn), mx);
+                        syncRangeFill(rng);
+                    }
+                    calculate();
+                });
+            });
 
-            setupSyncedInputs(simBudgetRange, simBudgetNum);
-            setupSyncedInputs(simCpcRange, simCpcNum);
-            setupSyncedInputs(simConvRange, simConvNum);
-            setupSyncedInputs(simAovRange, simAovNum);
-            setupSyncedInputs(simMarginRange, simMarginNum);
+            // Reset button
+            $('btn-reset-preset').addEventListener('click', () => {
+                applyPreset();
+                showToast('Reset to preset benchmarks');
+            });
 
-            // Calculation engine
-            const simClicksVal = document.getElementById('sim-clicks-val');
-            const simCpaVal = document.getElementById('sim-cpa-val');
-            const simPurchasesVal = document.getElementById('sim-purchases-val');
-            const simRevVal = document.getElementById('sim-rev-val');
-            const simRoasVal = document.getElementById('sim-roas-val');
-            const simBeRoasVal = document.getElementById('sim-be-roas-val');
-            const simProfitVal = document.getElementById('sim-profit-val');
-            const simEfficiencyBar = document.getElementById('simEfficiencyBar');
-            const simCoachTip = document.getElementById('sim-coach-tip');
-            const btnExportSim = document.getElementById('btn-export-sim');
-
-            function formatCurrency(val) {
-                const isNegative = val < 0;
-                const absVal = Math.abs(val);
-                const activeCountry = localStorage.getItem('country') || 'usa';
-                if (activeCountry === 'pakistan') {
-                    const formatted = new Intl.NumberFormat('en-PK', {
-                        style: 'currency',
-                        currency: 'PKR',
-                        maximumFractionDigits: 0
-                    }).format(absVal);
-                    return isNegative ? `-${formatted}` : formatted;
+            // Share URL button
+            $('btn-share-sim').addEventListener('click', () => {
+                const s = readState();
+                const params = new URLSearchParams({
+                    platform: activePlatform,
+                    model: activeModel,
+                    cur: activeCurrency
+                });
+                FIELDS.forEach(k => params.set(k, s[k]));
+                const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(shareUrl).then(() => showToast('Share link copied!'));
                 } else {
-                    const formatted = new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: 'USD',
-                        maximumFractionDigits: 0
-                    }).format(absVal);
-                    return isNegative ? `-${formatted}` : formatted;
+                    prompt('Copy this scenario URL:', shareUrl);
                 }
-            }
+            });
 
-            // Ticker value counter for that ultra-premium smooth feel
-            function animateValue(element, start, end, duration, formatFn) {
-                if (!element) return;
-                if (element._animFrameId) {
-                    window.cancelAnimationFrame(element._animFrameId);
-                }
-                let startTimestamp = null;
-                const step = (timestamp) => {
-                    if (!startTimestamp) startTimestamp = timestamp;
-                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                    const currentVal = progress * (end - start) + start;
-                    element.textContent = formatFn ? formatFn(currentVal) : Math.floor(currentVal).toLocaleString();
-                    if (progress < 1) {
-                        element._animFrameId = window.requestAnimationFrame(step);
-                    } else {
-                        element._animFrameId = 0;
-                        element.textContent = formatFn ? formatFn(end) : end.toLocaleString();
-                    }
-                };
-                element._animFrameId = window.requestAnimationFrame(step);
-            }
+            // Export TXT Report
+            $('btn-export-sim').addEventListener('click', () => {
+                if (!lastSnapshot) return;
+                const { s, m } = lastSnapshot;
+                const cur = BOUNDS[activeCurrency].code;
+                const report = `=======================================================
+AFFAN RUNS ADS — REAL-PROFIT P&L SIMULATION REPORT
+=======================================================
+Platform: ${PLATFORM_NAMES[activePlatform]} | Model: ${MODEL_NAMES[activeModel]} | Currency: ${cur}
 
-            // Simple fast animation tracker to prevent stack-lag on slide
-            let prevClicks = 0;
-            let prevPurchases = 0;
-            let prevRevenue = 0;
-            let prevProfit = 0;
+[INPUT ASSUMPTIONS]
+- Monthly Ad Spend: ${fmtMoney(s.budget)} (+ ${s.adtax}% tax/FX = ${fmtMoney(m.totalAdCost)})
+- CPC: ${fmtCpa(s.cpc)} | Landing Page View Rate: ${s.lpv}% | CVR: ${s.conv}%
+- AOV: ${fmtMoney(s.aov)} | Return / RTO Rate: ${s.return}%
+- COGS: ${s.margin}% | Outbound Ship: ${fmtMoney(s.ship)}/order | Reverse Fee: ${fmtMoney(s.retfee)}/RTO
+- Packaging: ${fmtMoney(s.pack)}/order | Gateway/COD Fee: ${s.gateway}%
+- Fixed Overhead: ${fmtMoney(s.fixed)}/mo | 90-Day Repeat Rate: ${s.repeat}%
 
-            function calculateSimulator() {
-                const budget = parseFloat(simBudgetNum.value) || 0;
-                const cpc = parseFloat(simCpcNum.value) || 0.01;
-                const conv = parseFloat(simConvNum.value) || 0;
-                const aov = parseFloat(simAovNum.value) || 0;
-                const margin = parseFloat(simMarginNum.value) || 0; // Margin leak / COGS %
+[REAL MONTHLY P&L]
+- Link Clicks: ${Math.round(m.clicks).toLocaleString()} -> LPVs: ${Math.round(m.lpvs).toLocaleString()}
+- Gross Orders: ${Math.round(m.grossOrders).toLocaleString()} | Returned: ${Math.round(m.returnedOrders).toLocaleString()} | Delivered: ${Math.round(m.deliveredOrders).toLocaleString()}
+- Gross Placed Revenue: ${fmtMoney(m.grossRevenue)}
+- Lost Revenue to Returns: -${fmtMoney(m.lostRevenue)}
+- Net Delivered Revenue: ${fmtMoney(m.deliveredRevenue)}
+- Total Ad Cost (incl. tax): -${fmtMoney(m.totalAdCost)}
+- COGS (delivered): -${fmtMoney(m.cogsTotal)}
+- Outbound Shipping: -${fmtMoney(m.shipOutTotal)}
+- Reverse Return Shipping: -${fmtMoney(m.shipRetTotal)}
+- Packaging: -${fmtMoney(m.packTotal)}
+- Gateway / COD Fees: -${fmtMoney(m.gatewayTotal)}
+- Fixed Overhead: -${fmtMoney(s.fixed)}
+-------------------------------------------------------
+- FIRST-ORDER NET PROFIT: ${fmtMoney(m.netProfit, true)} (${m.netMargin.toFixed(1)}% margin)
+- + 90-Day Repeat Buyer Profit: ${fmtMoney(m.repeatProfit, true)}
+- TOTAL 90-DAY LTV PROFIT: ${fmtMoney(m.ltvProfit, true)}
+- Platform ROAS: ${m.grossRoas.toFixed(2)}x | Delivered ROAS: ${m.deliveredRoas.toFixed(2)}x
+- Break-Even ROAS: ${isFinite(m.breakevenRoas) ? m.breakevenRoas.toFixed(2) + 'x' : 'Unprofitable'}
+- Max Allowable CPA: ${m.maxAllowableCpa > 0 ? fmtCpa(m.maxAllowableCpa) : 'N/A'}
 
-                const clicks = budget / cpc;
-                const purchases = clicks * (conv / 100);
-                const grossRevenue = purchases * aov;
-                const cpa = purchases > 0 ? (budget / purchases) : 0;
-                const roas = budget > 0 ? (grossRevenue / budget) : 0;
-
-                // Net Profit = Revenue - Budget - COGS %
-                const cogsValue = grossRevenue * (margin / 100);
-                const netProfit = grossRevenue - budget - cogsValue;
-
-                // Breakeven ROAS = 1 / (1 - COGS %)
-                const breakevenRoas = margin < 100 ? (1 / (1 - (margin / 100))) : 10;
-
-                // Animate/set numerical values
-                animateValue(simClicksVal, prevClicks, clicks, 250, (v) => Math.floor(v).toLocaleString());
-                animateValue(simPurchasesVal, prevPurchases, purchases, 250, (v) => Math.floor(v).toLocaleString());
-                animateValue(simRevVal, prevRevenue, grossRevenue, 250, formatCurrency);
-                animateValue(simProfitVal, prevProfit, netProfit, 250, formatCurrency);
-
-                prevClicks = clicks;
-                prevPurchases = purchases;
-                prevRevenue = grossRevenue;
-                prevProfit = netProfit;
-
-                // Static updates for rates
-                if (simCpaVal) simCpaVal.textContent = formatCurrency(cpa);
-                if (simRoasVal) simRoasVal.textContent = roas.toFixed(2) + 'x';
-                if (simBeRoasVal) simBeRoasVal.textContent = breakevenRoas.toFixed(2) + 'x';
-
-                if (simProfitVal) {
-                    if (netProfit >= 0) {
-                        simProfitVal.style.color = '#2ecc71';
-                    } else {
-                        simProfitVal.style.color = '#e74c3c';
-                    }
-                }
-
-                // Efficiency bar update
-                if (simEfficiencyBar) {
-                    const ratio = breakevenRoas > 0 ? (roas / (breakevenRoas * 1.8)) : 0;
-                    const barWidth = Math.min(Math.max(ratio * 100, 10), 100);
-                    simEfficiencyBar.style.width = barWidth + '%';
-
-                    if (roas < breakevenRoas) {
-                        simEfficiencyBar.style.background = 'linear-gradient(to right, #e74c3c, #f39c12)';
-                    } else if (roas < breakevenRoas * 1.5) {
-                        simEfficiencyBar.style.background = 'linear-gradient(to right, #f39c12, var(--gold))';
-                    } else {
-                        simEfficiencyBar.style.background = 'linear-gradient(to right, var(--gold), #2ecc71)';
-                    }
-                }
-
-                // Custom Coach Tips
-                if (simCoachTip) {
-                    const activeCountry = localStorage.getItem('country') || 'usa';
-                    const cpcOptimized = (cpc * 0.65).toFixed(2);
-                    const convOptimized = (conv * 1.45).toFixed(1);
-                    const isLeads = activeModel === 'leads';
-
-                    if (roas < breakevenRoas) {
-                        simCoachTip.innerHTML = `<p>🔴 <strong>Critique:</strong> Your simulated campaign is currently operating at a net loss (ROAS: ${roas.toFixed(2)}x vs Breakeven ROAS requirement of ${breakevenRoas.toFixed(2)}x). Slicing your platform CPC to ${activeCountry === 'pakistan' ? 'Rs' : '$'}${cpcOptimized} or improving landing page conversion to ${convOptimized}% is critical to achieve profitability.</p>`;
-                        simCoachTip.style.borderColor = 'rgba(231, 76, 60, 0.4)';
-                        simCoachTip.style.background = 'rgba(231, 76, 60, 0.03)';
-                    } else if (roas < breakevenRoas * 1.5) {
-                        simCoachTip.innerHTML = `<p>🟡 <strong>Breakeven:</strong> Your campaign is moderately profitable, clearing COGS with a ${roas.toFixed(2)}x ROAS. Let's engineer customized high-intent ad creative templates with Affan to lower CPC and trigger scalable horizontal growth!</p>`;
-                        simCoachTip.style.borderColor = 'rgba(212, 175, 55, 0.4)';
-                        simCoachTip.style.background = 'rgba(212, 175, 55, 0.03)';
-                    } else {
-                        simCoachTip.innerHTML = `<p>🏆 <strong>Scalable Structure:</strong> Highly profitable metrics detected! A ROAS of ${roas.toFixed(2)}x is outstanding and primed for high-budget scaling. Contact Affan directly to scale campaigns and automate pixel conversion tracking.</p>`;
-                        simCoachTip.style.borderColor = 'rgba(46, 204, 113, 0.4)';
-                        simCoachTip.style.background = 'rgba(46, 204, 113, 0.03)';
-                    }
-                }
-            }
-
-            // Export Simulation Handler
-            if (btnExportSim) {
-                btnExportSim.addEventListener('click', () => {
-                    const budget = simBudgetNum.value;
-                    const cpc = simCpcNum.value;
-                    const conv = simConvNum.value;
-                    const aov = simAovNum.value;
-                    const margin = simMarginNum.value;
-                    const clicks = simClicksVal ? simClicksVal.textContent : "0";
-                    const purchases = simPurchasesVal ? simPurchasesVal.textContent : "0";
-                    const revenue = simRevVal ? simRevVal.textContent : "0";
-                    const cpa = simCpaVal ? simCpaVal.textContent : "0";
-                    const roas = simRoasVal ? simRoasVal.textContent : "0.00x";
-                    const beRoas = simBeRoasVal ? simBeRoasVal.textContent : "1.00x";
-                    const profit = simProfitVal ? simProfitVal.textContent : "0";
-
-                    const activeCountry = localStorage.getItem('country') || 'usa';
-                    const currencySymbol = activeCountry === 'pakistan' ? 'PKR ' : '$';
-                    const textReport = `===================================================
-AFFAN RUNS ADS - ADVANCED STRATEGY SIMULATION REPORT
-===================================================
-Generated Plan Specs: [Platform: ${activePlatform.toUpperCase()} | Business Model: ${activeModel.toUpperCase()}]
-
-[CAMPAIGN INPUT PARAMETERS]
-- Monthly Budget Allocation: ${currencySymbol}${parseFloat(budget).toLocaleString()}
-- Traffic Unit CPC Benchmark: ${currencySymbol}${parseFloat(cpc).toFixed(2)}
-- Conversion Rate (CVR): ${parseFloat(conv).toFixed(1)}%
-- Average Order Value (AOV): ${currencySymbol}${parseFloat(aov).toLocaleString()}
-- Funnel Cost / COGS Level: ${margin}%
-
-[SIMULATED PROFITABILITY RESULTS]
-- Predicted Clicks: ${clicks}
-- Cost Per Acquisition (CPA): ${cpa}
-- Total Conversions Generated: ${purchases}
-- Gross Campaign Revenue: ${revenue}
-- Required Breakeven ROAS: ${beRoas}
-- Net Achieved ROAS: ${roas}
-- Predicted Net Profit: ${profit}
-
-[AFFAN'S STRATEGY RECO]
-To beat benchmark performance:
-1. Consolidation: Use unified broad demographic segments over fragmented ad sets.
-2. Hook-Splicing: Audit holding times on raw hooks to drag CPC down.
-3. Post-Click: Map multi-layered pre-sell routes to boost purchase conversion rates.
-
-Book a 15-minute ad pixel and budget scale review with Affan Khan.
+Book a real-profit audit with Muhammad Affan Khan (Affan Runs Ads):
 Website: https://affanrunsads.work/
-Book Call: https://affanrunsads.work/contact.html
-===================================================`;
+Contact: https://affanrunsads.work/contact.html
+=======================================================`;
+                const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `AffanRunsAds_PnL_${activePlatform}_${activeModel}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('TXT P&L report exported!');
+            });
 
-                    const blob = new Blob([textReport], { type: 'text/plain;charset=utf-8' });
-                    const url = URL.createObjectURL(blob);
-                    const tempLink = document.createElement('a');
-                    tempLink.href = url;
-                    tempLink.download = `AffanRunsAds_Advanced_Plan_${activePlatform}_${activeModel}.txt`;
-                    document.body.appendChild(tempLink);
-                    tempLink.click();
-                    document.body.removeChild(tempLink);
-                    URL.revokeObjectURL(url);
-                });
+            // Export CSV Report
+            $('btn-export-csv').addEventListener('click', () => {
+                if (!lastSnapshot) return;
+                const { s, m } = lastSnapshot;
+                const rows = [
+                    ['Metric', 'Value'],
+                    ['Platform', PLATFORM_NAMES[activePlatform]],
+                    ['Business Model', MODEL_NAMES[activeModel]],
+                    ['Currency', BOUNDS[activeCurrency].code],
+                    ['Monthly Ad Spend', s.budget.toFixed(2)],
+                    ['Ad Tax & FX Buffer %', s.adtax.toFixed(2)],
+                    ['CPC', s.cpc.toFixed(2)],
+                    ['LPV Rate %', s.lpv.toFixed(2)],
+                    ['Conversion Rate %', s.conv.toFixed(2)],
+                    ['AOV', s.aov.toFixed(2)],
+                    ['Return / RTO Rate %', s.return.toFixed(2)],
+                    ['COGS %', s.margin.toFixed(2)],
+                    ['Outbound Shipping / Order', s.ship.toFixed(2)],
+                    ['Reverse Return Fee / RTO', s.retfee.toFixed(2)],
+                    ['Packaging / Order', s.pack.toFixed(2)],
+                    ['Gateway / COD Fee %', s.gateway.toFixed(2)],
+                    ['Fixed Overhead', s.fixed.toFixed(2)],
+                    ['90-Day Repeat Rate %', s.repeat.toFixed(2)],
+                    ['Clicks', Math.round(m.clicks)],
+                    ['Landing Page Views', Math.round(m.lpvs)],
+                    ['Gross Orders', Math.round(m.grossOrders)],
+                    ['Returned Orders', Math.round(m.returnedOrders)],
+                    ['Delivered Orders', Math.round(m.deliveredOrders)],
+                    ['Gross Placed Revenue', m.grossRevenue.toFixed(2)],
+                    ['Lost Revenue (Returns)', (-m.lostRevenue).toFixed(2)],
+                    ['Net Delivered Revenue', m.deliveredRevenue.toFixed(2)],
+                    ['Total Ad Cost', (-m.totalAdCost).toFixed(2)],
+                    ['COGS Total', (-m.cogsTotal).toFixed(2)],
+                    ['Outbound Shipping Total', (-m.shipOutTotal).toFixed(2)],
+                    ['Reverse Shipping Total', (-m.shipRetTotal).toFixed(2)],
+                    ['Packaging Total', (-m.packTotal).toFixed(2)],
+                    ['Gateway Fees Total', (-m.gatewayTotal).toFixed(2)],
+                    ['First-Order Net Profit', m.netProfit.toFixed(2)],
+                    ['90-Day Repeat Profit', m.repeatProfit.toFixed(2)],
+                    ['Total 90-Day LTV Profit', m.ltvProfit.toFixed(2)],
+                    ['Platform ROAS', m.grossRoas.toFixed(2)],
+                    ['Delivered ROAS', m.deliveredRoas.toFixed(2)],
+                    ['Break-Even ROAS', isFinite(m.breakevenRoas) ? m.breakevenRoas.toFixed(2) : 'Infinity'],
+                    ['Max Allowable CPA', m.maxAllowableCpa.toFixed(2)]
+                ];
+                const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `AffanRunsAds_PnL_${activePlatform}_${activeModel}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('CSV spreadsheet exported!');
+            });
+
+            // Restore from URL query parameters if shared link opened
+            const qp = new URLSearchParams(window.location.search);
+            if (qp.get('cur') === 'pakistan' || qp.get('cur') === 'usa') {
+                activeCurrency = qp.get('cur');
             }
-
-            // Initial setup
+            if (qp.get('platform') && PLATFORM_PRESETS[qp.get('platform')]) {
+                activePlatform = qp.get('platform');
+                document.querySelectorAll('button[data-platform]').forEach(b => b.classList.toggle('active', b.dataset.platform === activePlatform));
+            }
+            if (qp.get('model') && MODEL_DEFAULTS[qp.get('model')]) {
+                activeModel = qp.get('model');
+                document.querySelectorAll('button[data-model]').forEach(b => b.classList.toggle('active', b.dataset.model === activeModel));
+            }
             applyPreset();
+            let restored = false;
+            FIELDS.forEach(k => {
+                if (qp.has(k) && !isNaN(parseFloat(qp.get(k)))) {
+                    setFieldVal(k, parseFloat(qp.get(k)));
+                    restored = true;
+                }
+            });
+            if (restored) {
+                calculate();
+                showToast('Loaded shared scenario');
+            }
         });
     </script>
 </body>

@@ -28,6 +28,7 @@ For the full single-file knowledge base (including services, case studies, FAQs,
   - Digital eBook launch: **12x ROAS**, sub-**$0.02** CPR (sub-Rs 5 in Pakistan).
 
 ## Core Pages
+- [Meta Ads Expert in Karachi & Pakistan](https://affanrunsads.work/meta-ads-expert-karachi.html): Dedicated landing page covering Meta/Facebook/Instagram Ads management, Pixel & CAPI, audits, WhatsApp/lead ads, niches (Shopify, COD, fashion, real estate, clinics, restaurants, schools), FAQs, and Pakistan-wide service areas.
 - [Home & Meta Ads Performance Calculator](https://affanrunsads.work/): Overview, performance highlights, reels preview, mentorship teaser, and interactive Meta Ads calculator.
 - [About Muhammad Affan Khan](https://affanrunsads.work/about.html): Background, core skills, and career timeline.
 - [Services & Packages](https://affanrunsads.work/services.html): Retainers ($300–$600+ / Rs 24,000–48,000+), Ad Account Audit ($100 / Rs 8,000), Hook Creative Blueprint ($160 / Rs 13,000), and Conversion Pixel Sync ($70 / Rs 6,000).
@@ -60,6 +61,12 @@ For the full single-file knowledge base (including services, case studies, FAQs,
 - [How Many New Ads Should You Launch Per Week? Creative Velocity by Spend](https://affanrunsads.work/blog-how-many-new-ads-per-week-creative-velocity.html): A concrete weekly creative velocity table by monthly ad spend tier, plus the 70/30 iteration vs new-concept split.
 - [How to Hire a Meta Ads Specialist in Pakistan: 10 Questions, Red Flags & Pricing](https://affanrunsads.work/blog-how-to-hire-meta-ads-specialist-pakistan.html): An unbiased buyer's guide to vetting Meta Ads specialists in Pakistan — interview questions, red flags, access security, and transparent pricing benchmarks.
 - [Meta Ads for SaaS & High-Intent Lead Generation: Lowering CPL Without Junk Leads](https://affanrunsads.work/blog-meta-ads-for-saas-lead-generation.html): How to scale B2B/SaaS lead generation on Meta Ads with lower Cost Per Qualified Lead using conditional Instant Forms, landing pages, and offline CAPI feedback.
+
+- [How Much Do Facebook & Meta Ads Cost in Pakistan? (Pricing, Budgets & Retainer Rates)](https://affanrunsads.work/blog-facebook-ads-cost-pricing-pakistan.html): Transparent PKR & USD breakdown of Meta Ads budgets, bank taxes, freelancer rates, and monthly retainer pricing in Pakistan.
+- [Facebook Ad Account Disabled or Restricted in Pakistan? Recovery & Business Manager Guide](https://affanrunsads.work/blog-facebook-ad-account-disabled-restricted-pakistan.html): Practical steps to recover restricted Meta ad accounts, set up clean Business Managers in Karachi/Pakistan, and prevent sudden billing bans.
+- [Meta Ads for Shopify, E-Commerce & Clothing Brands in Pakistan (Catalog, Retargeting & ASC+)](https://affanrunsads.work/blog-meta-ads-shopify-clothing-brands-pakistan.html): How Shopify, apparel, and fashion brands in Pakistan scale past 4x–5x ROAS using Catalog Ads, retargeting, ASC+, and COD return-rate controls.
+- [WhatsApp & Facebook Lead Ads in Karachi: Playbook for Real Estate, Clinics, Restaurants & Schools](https://affanrunsads.work/blog-whatsapp-lead-ads-real-estate-clinics-karachi.html): Niche Meta Ads blueprints for Karachi real estate, clinics, doctors, restaurants, and schools using WhatsApp and conditional Lead Ads.
+- [Why Your Facebook Ads Are Not Delivering or Converting in Pakistan (Audit Guide)](https://affanrunsads.work/blog-facebook-ads-not-delivering-not-converting-pakistan.html): Fast diagnostic checklist for Meta Ads stuck at zero delivery or burning spend with clicks and zero purchases/leads in Pakistan.
 
 ## Extended Knowledge Base
 - [Full Markdown Knowledge Base (llms-full.txt)](https://affanrunsads.work/llms-full.txt)

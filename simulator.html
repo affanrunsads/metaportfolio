@@ -227,7 +227,7 @@
         }
 
         .sim-num-wrap input[type="number"] {
-            width: 72px;
+            width: 88px;
             background: transparent;
             border: none;
             color: var(--text-color);
@@ -238,6 +238,12 @@
             text-align: right;
             outline: none;
             font-variant-numeric: tabular-nums;
+            -moz-appearance: textfield;
+        }
+        .sim-num-wrap input[type="number"]::-webkit-outer-spin-button,
+        .sim-num-wrap input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
 
         input[type="range"].sim-range {

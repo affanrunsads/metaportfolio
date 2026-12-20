@@ -16,11 +16,19 @@
     }
 })();
 
-// Preloader
-window.addEventListener('load', () => {
-    const pre = document.querySelector('.preloader');
-    if (pre) setTimeout(() => pre.classList.add('hidden'), 500);
-});
+// Preloader — dismiss promptly (zero artificial 500ms blank delay)
+(function() {
+    const dismissPreloader = () => {
+        const pre = document.querySelector('.preloader');
+        if (pre) pre.classList.add('hidden');
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(dismissPreloader));
+    } else {
+        requestAnimationFrame(dismissPreloader);
+    }
+    window.addEventListener('load', dismissPreloader);
+})();
 
 // Scroll Reveal & 3D Tilt Animations
 document.addEventListener('DOMContentLoaded', () => {
@@ -179,22 +187,45 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollUI();
 });
 
-// Mobile Menu Toggle
+// Mobile Menu Toggle + Resources Dropdown
 function toggleMenu() {
     const navLinks = document.getElementById('navLinks');
-    if (navLinks) navLinks.classList.toggle('mobile-active');
+    const toggle = document.querySelector('.menu-toggle');
+    if (navLinks) {
+        const open = navLinks.classList.toggle('mobile-active');
+        if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
 }
 
 function closeMenu() {
     const navLinks = document.getElementById('navLinks');
+    const toggle = document.querySelector('.menu-toggle');
     if (navLinks) navLinks.classList.remove('mobile-active');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('.nav-dropdown.open').forEach(dd => {
+        dd.classList.remove('open');
+        const btn = dd.querySelector('.nav-dropdown-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
 }
 
 document.addEventListener('click', (e) => {
     const nav = document.getElementById('navbar');
     const navLinks = document.getElementById('navLinks');
     if (nav && navLinks && !nav.contains(e.target)) {
-        navLinks.classList.remove('mobile-active');
+        closeMenu();
+    } else if (!e.target.closest('.nav-dropdown')) {
+        document.querySelectorAll('.nav-dropdown.open').forEach(dd => {
+            dd.classList.remove('open');
+            const btn = dd.querySelector('.nav-dropdown-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeMenu();
     }
 });
 
@@ -789,49 +820,60 @@ Contact: affanrunsads@gmail.com
                 return;
             }
 
-            // If valid, formulate mailto URL
-            const nameVal = encodeURIComponent(inputName.value.trim());
-            const emailVal = encodeURIComponent(inputEmail.value.trim());
-            const interestVal = encodeURIComponent(inputInterest ? inputInterest.value : 'Meta Ads');
-            const messageVal = encodeURIComponent(inputMessage.value.trim());
+            // Formulate mailto + WhatsApp URLs
+            const rawName = inputName.value.trim();
+            const rawEmail = inputEmail.value.trim();
+            const rawInterest = inputInterest ? inputInterest.value : 'Meta Ads';
+            const rawMessage = inputMessage.value.trim();
+
+            const nameVal = encodeURIComponent(rawName);
+            const emailVal = encodeURIComponent(rawEmail);
+            const interestVal = encodeURIComponent(rawInterest);
+            const messageVal = encodeURIComponent(rawMessage);
 
             const mailtoUrl = `mailto:affanrunsads@gmail.com?subject=Inquiry from ${nameVal} regarding ${interestVal}&body=Sender Name: ${nameVal}%0D%0ASender Email: ${emailVal}%0D%0AInterest: ${interestVal}%0D%0A%0D%0AMessage:%0D%0A${messageVal}`;
+            const waText = `Hi Affan! I'm ${rawName}.\n\nInterest: ${rawInterest}\nEmail: ${rawEmail}\n\n${rawMessage}`;
+            const waUrl = `https://wa.me/923302617263?text=${encodeURIComponent(waText)}`;
 
-            // Trigger mailto link
-            const tempLink = document.createElement('a');
-            tempLink.href = mailtoUrl;
-            tempLink.click();
+            // Keep original form element hidden instead of destroying listeners via innerHTML replace
+            contactForm.style.display = 'none';
+            const existingSuccess = document.getElementById('contactSuccessCard');
+            if (existingSuccess) existingSuccess.remove();
 
-            // Transition to elegant Success Card
-            const originalFormHtml = contactFormContainer.innerHTML;
-            
-            contactFormContainer.innerHTML = `
-                <div class="success-card">
-                    <div class="success-icon-wrapper">✓</div>
-                    <h3 class="success-title">Message Formatted!</h3>
-                    <p class="success-desc">
-                        I've formatted your inquiry and launched your system's email client. If your client didn't open automatically, use the buttons below to manually trigger or reset.
-                    </p>
-                    <div class="success-buttons">
-                        <a href="${mailtoUrl}" class="btn btn-primary btn-shimmer" id="successTriggerMail">Open Mail Client Again</a>
-                        <button class="btn btn-secondary" id="successResetBtn" style="border: 1px solid rgba(255,255,255,0.15); background: transparent; color: #fff;">Send Another Message</button>
-                    </div>
+            const successWrap = document.createElement('div');
+            successWrap.id = 'contactSuccessCard';
+            successWrap.className = 'success-card';
+            successWrap.innerHTML = `
+                <div class="success-icon-wrapper">✓</div>
+                <h3 class="success-title">Ready to Send!</h3>
+                <p class="success-desc">
+                    Choose the fastest way to reach Muhammad Affan Khan — WhatsApp gets the quickest reply (usually within a few hours).
+                </p>
+                <div class="success-buttons" style="max-width: 340px;">
+                    <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">Send via WhatsApp (Fastest)</a>
+                    <a href="${mailtoUrl}" class="btn btn-primary">Send via Email App</a>
+                    <button type="button" class="btn" id="successCopyMsgBtn">Copy Message Text</button>
+                    <button type="button" class="btn btn-ghost" id="successResetBtn">Edit / Send Another</button>
                 </div>
             `;
+            contactFormContainer.appendChild(successWrap);
 
-            // Setup listeners inside success card
+            const copyMsgBtn = document.getElementById('successCopyMsgBtn');
+            if (copyMsgBtn) {
+                copyMsgBtn.addEventListener('click', () => {
+                    const plainCopy = `To: affanrunsads@gmail.com\nWhatsApp: +92 330 2617263\n\n${waText}`;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(plainCopy).then(() => { copyMsgBtn.textContent = 'Copied!'; }).catch(() => {});
+                    }
+                });
+            }
+
             const successResetBtn = document.getElementById('successResetBtn');
             if (successResetBtn) {
                 successResetBtn.addEventListener('click', () => {
-                    contactFormContainer.innerHTML = originalFormHtml;
-                    // Rebind event listener on the newly-inserted form
-                    const reloadedForm = document.getElementById('contact-form');
-                    if (reloadedForm) {
-                        // Clear fields and re-run DOMContentLoaded contactForm logic
-                        reloadedForm.reset();
-                        // Recursive call to bind events (cleanest implementation)
-                        window.location.reload();
-                    }
+                    successWrap.remove();
+                    contactForm.style.display = '';
+                    contactForm.reset();
                 });
             }
         });
@@ -1032,13 +1074,15 @@ Contact: affanrunsads@gmail.com
                 if (successDateText) successDateText.textContent = dateVal;
                 if (successTimeText) successTimeText.textContent = timeVal;
 
-                // Formulate Zoom/Discovery Call mailto trigger
-                const mailtoUrl = `mailto:affanrunsads@gmail.com?subject=Discovery Session Requested - ${encodeURIComponent(brandVal)}&body=Brand/Company: ${encodeURIComponent(brandVal)}%0D%0AContact Email: ${encodeURIComponent(emailVal)}%0D%0ASelected Date: ${encodeURIComponent(dateVal)}%0D%0ASelected Time Slot: ${encodeURIComponent(timeVal)}%0D%0A%0D%0APlease send the secure Zoom invitation link over to confirm this booking.`;
+                // Formulate WhatsApp + Email booking triggers
+                const mailtoUrl = `mailto:affanrunsads@gmail.com?subject=Discovery Session Requested - ${encodeURIComponent(brandVal)}&body=Brand/Company: ${encodeURIComponent(brandVal)}%0D%0AContact Email: ${encodeURIComponent(emailVal)}%0D%0ASelected Date: ${encodeURIComponent(dateVal)}%0D%0ASelected Time Slot: ${encodeURIComponent(timeVal)}%0D%0A%0D%0APlease send the Zoom invitation link to confirm this booking.`;
+                const waBookText = `Hi Affan! I'd like to book a 15-min Discovery Call:\n• Brand: ${brandVal}\n• Date: ${dateVal}\n• Slot (EST): ${timeVal}\n• Email: ${emailVal}\n\nPlease confirm availability!`;
+                const waBookUrl = `https://wa.me/923302617263?text=${encodeURIComponent(waBookText)}`;
 
-                // Trigger mail client
-                const tempLink = document.createElement('a');
-                tempLink.href = mailtoUrl;
-                tempLink.click();
+                const waBookBtn = document.getElementById('schedulerWaConfirmBtn');
+                const mailBookBtn = document.getElementById('schedulerMailConfirmBtn');
+                if (waBookBtn) waBookBtn.href = waBookUrl;
+                if (mailBookBtn) mailBookBtn.href = mailtoUrl;
 
                 // Show Success Step
                 step2.style.display = 'none';
@@ -1116,36 +1160,29 @@ Contact: affanrunsads@gmail.com
     }
 
     // ==========================================================================
-    // Country Localization Engine (JULES)
+    // Country Localization Engine (Non-Blocking, Zero Reload)
     // ==========================================================================
-    const countryModal = document.getElementById('countryModal');
     const countrySelectorBtn = document.getElementById('countrySelectorBtn');
     const countryDropdownMenu = document.getElementById('countryDropdownMenu');
     const navCountryFlag = document.getElementById('nav-country-flag');
     const navCountryName = document.getElementById('nav-country-name');
 
-    // 1. Setup Active Country on Body and UI
-    function setCountry(country, shouldReload = false) {
+    // 1. Setup Active Country on Body and UI (no full page reload!)
+    function setCountry(country) {
         localStorage.setItem('country', country);
         document.documentElement.setAttribute('data-country', country);
         document.body.setAttribute('data-country', country);
 
-        // Update Nav selector display
         if (country === 'pakistan') {
             if (navCountryFlag) navCountryFlag.textContent = '🇵🇰';
             if (navCountryName) navCountryName.textContent = 'PKR';
         } else {
             if (navCountryFlag) navCountryFlag.textContent = '🇺🇸';
-            if (navCountryName) navCountryName.textContent = 'USA';
+            if (navCountryName) navCountryName.textContent = 'USD';
         }
 
-        // Apply dynamic layout/ranges for Meta Ads Calculator if on Homepage
         adjustCalculatorConfig(country);
-
-        // Trigger dynamic page update/rendering if requested
-        if (shouldReload) {
-            window.location.reload();
-        }
+        window.dispatchEvent(new CustomEvent('affan:countrychange', { detail: { country } }));
     }
 
     // 2. Adjust Ranges and Labels on the Performance Calculator
@@ -1257,55 +1294,101 @@ Contact: affanrunsads@gmail.com
         }
     }
 
-    // 3. Setup First-Time Country Popup Logic (Only on Home/index.html)
-    const activeCountry = localStorage.getItem('country');
+    // 3. Auto-detect currency silently (no blocking popup modal!)
+    let activeCountry = localStorage.getItem('country');
     if (!activeCountry) {
-        if (countryModal) {
-            setTimeout(() => {
-                countryModal.classList.add('open');
-                document.body.style.overflow = 'hidden';
-            }, 600);
-        } else {
-            // Default to US if not on Home Page and not set yet
-            setCountry('usa');
+        try {
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            activeCountry = /karachi|islamabad|lahore/i.test(tz) ? 'pakistan' : 'usa';
+        } catch (e) {
+            activeCountry = 'usa';
         }
-    } else {
-        setCountry(activeCountry);
     }
+    setCountry(activeCountry);
 
-    // 4. Modal Click Handlers
-    const countryModalBtns = document.querySelectorAll('.country-modal-btn');
-    countryModalBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const selectedCountry = btn.dataset.country;
-            if (countryModal) countryModal.classList.remove('open');
-            document.body.style.overflow = '';
-            setCountry(selectedCountry, true);
-        });
-    });
-
-    // 5. Navbar Selector Toggle Handlers
+    // 4. Navbar Selector Toggle Handlers
     if (countrySelectorBtn && countryDropdownMenu) {
         countrySelectorBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             countryDropdownMenu.classList.toggle('open');
         });
 
-        // Close dropdown when clicking outside
         document.addEventListener('click', () => {
             countryDropdownMenu.classList.remove('open');
         });
 
-        // Dropdown Items Click Handlers
         const dropdownItems = document.querySelectorAll('.country-dropdown-item');
         dropdownItems.forEach(item => {
             item.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const selectedCountry = item.dataset.country;
                 countryDropdownMenu.classList.remove('open');
-                setCountry(selectedCountry, true);
+                setCountry(selectedCountry);
             });
         });
+    }
+
+    // 5. Accessible Resources Dropdown Toggle in Shared Header
+    document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const wrap = btn.closest('.nav-dropdown');
+            const willOpen = !wrap.classList.contains('open');
+            document.querySelectorAll('.nav-dropdown.open').forEach(d => {
+                d.classList.remove('open');
+                const t = d.querySelector('.nav-dropdown-trigger');
+                if (t) t.setAttribute('aria-expanded', 'false');
+            });
+            wrap.classList.toggle('open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+    });
+
+    // 6. Site-wide Floating WhatsApp Quick-Chat Button (if not already present)
+    if (!document.querySelector('.wa-float') && !document.body.classList.contains('no-wa-float')) {
+        const waBtn = document.createElement('a');
+        waBtn.className = 'wa-float';
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        const pageName = document.title.split('|')[0].trim() || 'affanrunsads.work';
+        const waMsg = `Hi Affan! I visited ${pageName} on affanrunsads.work and would like to discuss Meta Ads for my business.`;
+        waBtn.href = `https://wa.me/923302617263?text=${encodeURIComponent(waMsg)}`;
+        waBtn.setAttribute('aria-label', 'Chat with Affan Runs Ads on WhatsApp (03302617263)');
+        waBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg><span>WhatsApp</span>`;
+        document.body.appendChild(waBtn);
+    }
+
+    // 7. Blog Hub Search & Category Filter (if present)
+    const blogSearch = document.getElementById('blogSearchInput');
+    const blogFilterBtns = document.querySelectorAll('[data-blog-filter]');
+    const blogCards = document.querySelectorAll('.blog-card-link');
+    if (blogCards.length > 0 && (blogSearch || blogFilterBtns.length > 0)) {
+        let currentCat = 'all';
+        const applyBlogFilter = () => {
+            const q = (blogSearch ? blogSearch.value : '').trim().toLowerCase();
+            let shown = 0;
+            blogCards.forEach(card => {
+                const cat = (card.dataset.cat || 'all').toLowerCase();
+                const text = card.textContent.toLowerCase();
+                const okCat = currentCat === 'all' || cat.includes(currentCat);
+                const okQuery = !q || text.includes(q);
+                const visible = okCat && okQuery;
+                card.style.display = visible ? '' : 'none';
+                if (visible) shown++;
+            });
+            const countEl = document.getElementById('blogResultCount');
+            if (countEl) countEl.textContent = `${shown} article${shown === 1 ? '' : 's'} shown`;
+        };
+        if (blogSearch) blogSearch.addEventListener('input', applyBlogFilter);
+        blogFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentCat = btn.dataset.blogFilter;
+                blogFilterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyBlogFilter();
+            });
+        });
+        applyBlogFilter();
     }
 
     // Custom cursor removed for low RAM desktop performance optimization

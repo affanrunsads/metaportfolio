@@ -141,17 +141,17 @@
         <div class="nav-right">
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" onclick="closeMenu()">Home</a></li>
+                <li><a href="testimonials.html" onclick="closeMenu()">Proof Vault</a></li>
                 <li><a href="services.html" onclick="closeMenu()">Services</a></li>
-                <li><a href="case-studies.html" class="active" onclick="closeMenu()">Case Studies</a></li>
                 <li><a href="simulator.html" onclick="closeMenu()">Simulator</a></li>
                 <li><a href="audit.html" class="nav-audit-cta" onclick="closeMenu()">Free Audit</a></li>
-                <li class="nav-dropdown">
+                <li class="nav-dropdown is-active">
                     <button type="button" class="nav-dropdown-trigger" aria-expanded="false">Resources <span class="nav-dropdown-caret" aria-hidden="true">▾</span></button>
                     <div class="nav-dropdown-menu" role="menu">
+                        <a href="case-studies.html" class="active" onclick="closeMenu()">Case Studies</a>
                         <a href="about.html" onclick="closeMenu()">About Affan</a>
                         <a href="portfolio.html" onclick="closeMenu()">Portfolio &amp; Reels</a>
                         <a href="mentorship.html" onclick="closeMenu()">Mentorship</a>
-                        <a href="testimonials.html" onclick="closeMenu()">Testimonials</a>
                         <a href="blog.html" onclick="closeMenu()">Blog &amp; Guides</a>
                         <a href="meta-ads-expert-karachi.html" onclick="closeMenu()">Karachi Meta Ads</a>
                     </div>
@@ -246,8 +246,8 @@
                                 <span class="lbl">ROAS</span>
                             </div>
                             <div class="case-metric-badge">
-                                <span class="usa-only" class="val">$145K</span>
-                                <span class="pakistan-only" class="val">Rs 1.2M</span>
+                                <span class="val usa-only">$145K</span>
+                                <span class="val pakistan-only">Rs 1.2M</span>
                                 <span class="lbl">REVENUE</span>
                             </div>
                         </div>
@@ -312,6 +312,11 @@
                             </div>
                         </div>
                     </div>
+                    <div class="case-proof-actions">
+                        <button type="button" class="btn btn-primary" data-receipt="r-roas-1267">🔍 Inspect Matching Multi-Sale Receipt</button>
+                        <button type="button" class="btn" data-receipt="r-11-sales">View 11-Sale Day Receipt</button>
+                        <a href="simulator.html" class="btn">Model in Profit Simulator →</a>
+                    </div>
                 </div>
 
 
@@ -326,8 +331,8 @@
                         </div>
                         <div class="case-metric-badges" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
                             <div class="case-metric-badge">
-                                <span class="usa-only" class="val">$0.15</span>
-                                <span class="pakistan-only" class="val">Rs 40</span>
+                                <span class="val usa-only">$0.15</span>
+                                <span class="val pakistan-only">Rs 40</span>
                                 <span class="lbl">COST PER SIGNUP</span>
                             </div>
                             <div class="case-metric-badge">
@@ -391,6 +396,10 @@
                             </div>
                         </div>
                     </div>
+                    <div class="case-proof-actions">
+                        <button type="button" class="btn btn-primary" data-receipt="r-49x-drop">🔍 Inspect Same-Account Cost Drop</button>
+                        <a href="audit.html" class="btn">Audit My Lead Funnel Free →</a>
+                    </div>
                 </div>
 
 
@@ -409,8 +418,8 @@
                                 <span class="lbl">ROAS</span>
                             </div>
                             <div class="case-metric-badge">
-                                <span class="usa-only" class="val">$0.018</span>
-                                <span class="pakistan-only" class="val">Rs 4.80</span>
+                                <span class="val usa-only">$0.018</span>
+                                <span class="val pakistan-only">Rs 4.80</span>
                                 <span class="lbl">CPR</span>
                             </div>
                         </div>
@@ -470,6 +479,11 @@
                             </div>
                         </div>
                     </div>
+                    <div class="case-proof-actions">
+                        <button type="button" class="btn btn-primary" data-receipt="r-cpr-002">🔍 Inspect $0.02 CPR Receipt</button>
+                        <button type="button" class="btn" data-receipt="r-cpr-003">View $0.03 (63 Chats) Receipt</button>
+                        <a href="testimonials.html" class="btn">Full Proof Vault (16) →</a>
+                    </div>
                 </div>
 
             </div>
@@ -500,7 +514,7 @@
                 <a href="case-studies.html">Case Studies</a>
                 <a href="portfolio.html">Portfolio</a>
                 <a href="mentorship.html">Mentorship</a>
-                <a href="testimonials.html">Testimonials</a>
+                <a href="testimonials.html">Proof Vault</a>
                 <a href="blog.html">Blog</a>
                 <a href="meta-ads-expert-karachi.html">Karachi Meta Ads</a>
                 <a href="contact.html">Contact</a>
@@ -524,6 +538,7 @@
     <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
+    <script src="proof-engine.js" defer></script>
     <script>
         // Specific Interactive Filtering for Case Studies Page
         document.addEventListener('DOMContentLoaded', () => {

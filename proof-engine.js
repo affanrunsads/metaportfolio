@@ -1,52 +1,108 @@
 /* ==========================================================================
-   Affan Runs Ads — Forensic Proof Vault, Audio Waveform Players,
-   Turnaround Comparison Lab & Ctrl+K Command Palette
-   Zero external dependencies • 100% real verified receipts • NDA-safe text
+   Affan Runs Ads — Forensic Proof Vault (18 Receipts), Audio Waveform Players,
+   Turnaround Comparison Lab, Body-Locked Mobile Lightbox & Ctrl+K Palette
+   Zero external dependencies • Full PKR / USD localization • NDA-safe text
    ========================================================================== */
 
 (function () {
     'use strict';
 
-    // Single source of truth for all 16 real Meta Ads Manager / DM screenshots.
+    // Detect active country mode synchronized with script.js (defaults safely to USD)
+    function isPK() {
+        const attr = document.documentElement.getAttribute('data-country')
+            || (document.body && document.body.getAttribute('data-country'));
+        if (attr === 'pakistan') return true;
+        if (attr === 'usa') return false;
+        try {
+            return localStorage.getItem('country') === 'pakistan';
+        } catch (e) {
+            return false;
+        }
+    }
+
+    // Pick PKR or USD string seamlessly from { usd, pkr } or plain string
+    function pickCur(val) {
+        if (val && typeof val === 'object') {
+            return isPK() ? val.pkr : val.usd;
+        }
+        return val || '';
+    }
+
+    // Single source of truth for all 18 real Meta Ads Manager / DM screenshots.
     // Strict NDA privacy: zero client brand names appear anywhere in text or alt tags.
+    // USD-billed screenshots show PKR equivalents at ~Rs 278/$ when Pakistan is selected.
     const RECEIPTS = [
         {
-            id: 'r-cpr-002',
-            img: 'images/WhatsApp_Image_2026-10-22_at_9.16.11_PM_1.jpeg',
-            badge: '$0.02 CPR',
-            badgeType: 'lowcpr',
-            context: 'Multi-Result Test',
+            id: 'r-853-chats',
+            img: 'images/receipt-853-chats-pkr14461.jpg',
+            badge: '853 Chats • PKR 17',
+            badgeType: 'longterm',
+            context: 'Long-Term Campaign',
             contextTone: 'green',
-            title: '52 Messaging Conversations at $0.02 Each',
-            summary: 'Two winning Sales-objective variations pulling 52 conversations for $1.11 and 11 conversations for $0.23.',
-            categories: ['all', 'lowcpr'],
+            title: '853 Conversations @ PKR 16.95 Across PKR 14,461 Spend',
+            summary: 'Meta AI flagged this active engagement campaign to scale: 229 chats at PKR 14.41 in the last 7 days alone (56,681 reach).',
+            categories: ['all', 'multi', 'lowcpr'],
             stats: [
-                ['Cost / Result', '$0.02'],
-                ['Results', '63 Chats (52 + 11)'],
-                ['Spend Shown', '$1.34 total ($1.11 + $0.23)'],
-                ['Objective', 'Sales / Messaging']
+                ['Conversations', '853 Started'],
+                ['Cost / Chat', 'PKR 16.95 (7d: PKR 14.41)'],
+                ['Spend Shown', 'PKR 14,461.77 (Rs 500/day)'],
+                ['Reach / Impr.', '56,681 • 118,016 (1.4 freq)']
             ],
-            why: 'Direct-response scroll-stopper paired with frictionless messaging flow pushed engagement high enough to unlock ultra-cheap auction delivery.',
-            honesty: 'Low-spend campaign window shown transparently so you can see the exact spend ($1.11 + $0.23) behind the $0.02 CPR benchmark — not cherry-picked without context.'
+            why: 'Five live ad variations rotated at a healthy 1.4 average frequency, maintaining consistent lead flow long enough for Meta AI to explicitly recommend scaling.',
+            honesty: 'Full "Maximum" window screenshot showing real sustained spend (PKR 14,461.77) and Meta\'s own 7-day performance insight — zero early-sample distortion.'
         },
         {
             id: 'r-49x-drop',
             img: 'images/WhatsApp_Image_2026-10-22_at_9.16.11_PM.jpeg',
-            badge: '$9.91 → $0.20',
+            badge: { usd: '$9.91 → $0.20', pkr: 'PKR 2,755 → PKR 56' },
             badgeType: 'benchmark',
             context: 'Same-Account Proof',
             contextTone: 'gold',
             title: '49.5× Lower Conversation Cost Inside One Account',
-            summary: 'Active account with $1,623.09 total spend: existing campaign at $9.91/chat vs Affan\'s campaign at $0.20/chat.',
+            summary: {
+                usd: 'Active account with $1,623.09 total spend: existing campaign at $9.91/chat vs Affan\'s campaign at $0.20/chat.',
+                pkr: 'Active account with PKR 451,219 total spend: existing campaign at PKR 2,755/chat vs Affan\'s campaign at PKR 56/chat.'
+            },
             categories: ['all', 'lowcpr', 'benchmark'],
             stats: [
-                ['Account Spend', '$1,623.09'],
-                ['Other Campaign', '$9.91 / chat ($733.48)'],
-                ['Affan Campaign', '$0.20 / chat ($4.44)'],
+                ['Account Spend', { usd: '$1,623.09', pkr: 'PKR 451,219 (eq.)' }],
+                ['Other Campaign', { usd: '$9.91 / chat ($733.48)', pkr: 'PKR 2,755 / chat (PKR 203.9K)' }],
+                ['Affan Campaign', { usd: '$0.20 / chat ($4.44)', pkr: 'PKR 56 / chat (PKR 1,234)' }],
                 ['Cost Drop', '-98% (49.5× cheaper)']
             ],
             why: 'Same product, same market, same ad account — replacing weak broad ad copy and structure with targeted messaging hooks cut cost per conversation dramatically.',
-            honesty: 'Campaign-level comparison snapshot showing exact spend on both rows ($733.48 vs early $4.44 scaling test). Sustained blended CPR must always be monitored as budget scales.'
+            honesty: {
+                usd: 'Campaign-level comparison snapshot showing exact spend on both rows ($733.48 vs early $4.44 scaling test). Sustained blended CPR must always be monitored as budget scales.',
+                pkr: 'Original account is billed in USD (PKR equivalents shown at ~Rs 278/$). Exact spend shown on both rows (PKR 203.9K vs early PKR 1,234 test).'
+            }
+        },
+        {
+            id: 'r-cpr-002',
+            img: 'images/WhatsApp_Image_2026-10-22_at_9.16.11_PM_1.jpeg',
+            badge: { usd: '$0.02 CPR', pkr: 'PKR 5.6 CPR' },
+            badgeType: 'lowcpr',
+            context: 'Multi-Result Test',
+            contextTone: 'green',
+            title: {
+                usd: '52 Messaging Conversations at $0.02 Each',
+                pkr: '52 Messaging Conversations at PKR 5.6 Each'
+            },
+            summary: {
+                usd: 'Two winning Sales-objective variations pulling 52 conversations for $1.11 and 11 conversations for $0.23.',
+                pkr: 'Two winning Sales-objective variations pulling 52 conversations for PKR 309 and 11 conversations for PKR 64.'
+            },
+            categories: ['all', 'lowcpr'],
+            stats: [
+                ['Cost / Result', { usd: '$0.02', pkr: 'PKR 5.6 (eq.)' }],
+                ['Results', '63 Chats (52 + 11)'],
+                ['Spend Shown', { usd: '$1.34 total ($1.11 + $0.23)', pkr: 'PKR 373 total (309 + 64)' }],
+                ['Objective', 'Sales / Messaging']
+            ],
+            why: 'Direct-response scroll-stopper paired with frictionless messaging flow pushed engagement high enough to unlock ultra-cheap auction delivery.',
+            honesty: {
+                usd: 'Low-spend campaign window shown transparently so you can see the exact spend ($1.11 + $0.23) behind the $0.02 CPR benchmark — not cherry-picked without context.',
+                pkr: 'Original account billed in USD (PKR eq. ~Rs 278/$). Low-spend window shown transparently (PKR 309 + PKR 64) — never cherry-picked without spend context.'
+            }
         },
         {
             id: 'r-roas-1267',
@@ -131,7 +187,7 @@
             badgeType: 'multi',
             context: 'Multi-Sale Day',
             contextTone: 'green',
-            title: 'Jewelry / Accessories: 3 Sales @ PKR 110.14 CPP',
+            title: 'Accessories Campaign: 3 Sales @ PKR 110.14 CPP',
             summary: 'High-efficiency e-commerce sales ad turning PKR 330.43 spend into 3 website purchases at 10.89x ROAS.',
             categories: ['all', 'multi'],
             stats: [
@@ -203,21 +259,49 @@
         {
             id: 'r-cpr-003',
             img: 'images/WhatsApp_Image_2026-10-22_at_9.16.12_PM_1.jpeg',
-            badge: '$0.03 CPR',
+            badge: { usd: '$0.03 CPR', pkr: 'PKR 8.5 CPR' },
             badgeType: 'lowcpr',
             context: 'Multi-Result Test',
             contextTone: 'green',
-            title: '63 Conversations Started at $0.0306 Each',
-            summary: 'Winning messaging ad creative generating 63 real inbox chats on just $1.93 spent.',
+            title: {
+                usd: '63 Conversations Started at $0.0306 Each',
+                pkr: '63 Conversations Started at PKR 8.51 Each'
+            },
+            summary: {
+                usd: 'Winning messaging ad creative generating 63 real inbox chats on just $1.93 spent.',
+                pkr: 'Winning messaging ad creative generating 63 real inbox chats on just PKR 537 spent.'
+            },
             categories: ['all', 'lowcpr'],
             stats: [
-                ['Cost / Chat', '$0.0306'],
+                ['Cost / Chat', { usd: '$0.0306', pkr: 'PKR 8.51 (eq.)' }],
                 ['Conversations', '63 Started'],
-                ['Spend Shown', '$1.93'],
+                ['Spend Shown', { usd: '$1.93', pkr: 'PKR 537 (eq.)' }],
                 ['Objective', 'Sales / Messaging']
             ],
             why: 'Strong curiosity hook lowered CPM and kept inbox conversation volume extremely cost-efficient.',
-            honesty: 'Compact test-spend snapshot ($1.93 spent). Always evaluate chat-to-sale close rate alongside CPR.'
+            honesty: {
+                usd: 'Compact test-spend snapshot ($1.93 spent). Always evaluate chat-to-sale close rate alongside CPR.',
+                pkr: 'Original account billed in USD (PKR eq. ~Rs 278/$). Compact test-spend snapshot (PKR 537 spent). Always pair CPR with close rate.'
+            }
+        },
+        {
+            id: 'r-menu-3123',
+            img: 'images/receipt-menu-3123-roas.jpg',
+            badge: '31.23x ROAS',
+            badgeType: 'early',
+            context: 'Early Intraday',
+            contextTone: 'amber',
+            title: 'Menu Creative Test: PKR 172.92 Purchase • 31.23x ROAS',
+            summary: 'Active food/menu sales ad generating 1 website purchase on PKR 172.92 spend with 167 reach and 1.2 frequency.',
+            categories: ['all', 'creative'],
+            stats: [
+                ['Purchase ROAS', '31.23x (1 sale)'],
+                ['Cost / Purchase', 'PKR 172.92'],
+                ['Reach / Impr.', '167 • 197 (1.2 freq)'],
+                ['Spend Shown', 'PKR 172.92 (early)']
+            ],
+            why: 'Showing all 12 flavor/menu options visually in the first frame attracted an instant high-AOV website buyer on minimal test spend.',
+            honesty: 'EARLY SINGLE-PURCHASE WINDOW (1 sale, PKR 172.92 spent). Shared openly to demonstrate creative conversion speed — never passed off as 30-day blended ROAS.'
         },
         {
             id: 'r-ctr-1111',
@@ -320,22 +404,28 @@
         {
             id: 'chat-cpr',
             tab: 'Same-Account CPR',
-            label: 'Real Account • $1,623.09 Spend',
+            label: { usd: 'Real Account • $1,623.09 Spend', pkr: 'Real Account • PKR 451,219 Spend (eq.)' },
             beforeTitle: 'Previous Setup (Same Account)',
-            beforeStat: '$9.91',
-            beforeSub: 'Cost per Messaging Conversation • $733.48 spent (74 chats)',
+            beforeStat: { usd: '$9.91', pkr: 'PKR 2,755' },
+            beforeSub: {
+                usd: 'Cost per Messaging Conversation • $733.48 spent (74 chats)',
+                pkr: 'Cost per Messaging Conversation • PKR 203.9K spent (74 chats)'
+            },
             beforeBullets: [
                 'Weak generic offer & high-friction ad angle',
-                'Poor auction efficiency inside $1.6K+ account',
+                { usd: 'Poor auction efficiency inside $1.6K+ account', pkr: 'Poor auction efficiency inside PKR 450K+ account' },
                 'Paying nearly 50× more per started conversation'
             ],
-            afterTitle: 'Affan\'s Engineered Campaign',
-            afterStat: '$0.20',
-            afterSub: 'Cost per Messaging Conversation • $4.44 test (22 chats)',
+            afterTitle: "Affan's Engineered Campaign",
+            afterStat: { usd: '$0.20', pkr: 'PKR 56' },
+            afterSub: {
+                usd: 'Cost per Messaging Conversation • $4.44 test (22 chats)',
+                pkr: 'Cost per Messaging Conversation • PKR 1,234 test (22 chats)'
+            },
             afterBullets: [
                 'Direct-response messaging hook tailored for clicks',
                 'Cleaner campaign delivery inside the exact same account',
-                '98% lower cost per conversation (-$9.71 saved/chat)'
+                { usd: '98% lower cost per conversation (-$9.71 saved/chat)', pkr: '98% lower cost per conversation (-PKR 2,699 saved/chat)' }
             ],
             delta: '-98% Cost',
             receiptId: 'r-49x-drop'
@@ -343,10 +433,13 @@
         {
             id: 'ecom-roas',
             tab: 'Fashion E-Com',
-            label: 'Case Study • USA & UAE (45 Days)',
+            label: { usd: 'Case Study • USA & UAE (45 Days)', pkr: 'Case Study • E-Commerce Scale (45 Days)' },
             beforeTitle: 'Before Affan Runs Ads',
             beforeStat: '1.5x',
-            beforeSub: 'ROAS • $32.00 CPA • 180 monthly purchases',
+            beforeSub: {
+                usd: 'ROAS • $32.00 CPA • 180 monthly purchases',
+                pkr: 'ROAS • Rs 2,500 CPA • 180 monthly purchases'
+            },
             beforeBullets: [
                 'Heavy ad fatigue & overlapping narrow interest sets',
                 'Unstructured funnel with weak thumb-stop hooks (1.1% CTR)',
@@ -354,7 +447,10 @@
             ],
             afterTitle: 'After 45-Day Rebuild',
             afterStat: '5.2x',
-            afterSub: 'ROAS • $8.50 CPA • 1,200+ monthly purchases ($145K rev)',
+            afterSub: {
+                usd: 'ROAS • $8.50 CPA • 1,200+ monthly purchases ($145K rev)',
+                pkr: 'ROAS • Rs 750 CPA • 1,200+ monthly purchases (Rs 1.2M rev)'
+            },
             afterBullets: [
                 'Consolidated Advantage+ Shopping (ASC+) + broad signals',
                 'Weekly vertical hook sprints lifted CTR to 3.8%',
@@ -368,7 +464,7 @@
             tab: 'SaaS Trial Funnel',
             label: 'Case Study • B2B Web App',
             beforeTitle: 'Before Funnel Rebuild',
-            beforeStat: '$3.50',
+            beforeStat: { usd: '$3.50', pkr: 'Rs 950' },
             beforeSub: 'Cost Per Trial Signup • 0.95% CTR • 4.2% trial→paid',
             beforeBullets: [
                 'High bidding costs competing against global SaaS giants',
@@ -376,47 +472,55 @@
                 'Weak 1.8 : 1 LTV:CAC limiting growth budget'
             ],
             afterTitle: 'After Pre-Qual Funnel',
-            afterStat: '$0.15',
-            afterSub: 'Cost Per Trial Signup (Rs 40 eq.) • 4.5% CTR • 12.8% paid',
+            afterStat: { usd: '$0.15', pkr: 'Rs 40' },
+            afterSub: 'Cost Per Trial Signup • 4.5% CTR • 12.8% paid',
             afterBullets: [
                 'Workflow-first video hooks targeting real user pain',
                 'Micro pre-qualification step eliminated passive clickers',
                 'Watch-time retargeting drove 6 : 1 LTV:CAC'
             ],
             delta: '-95.7% CPL',
-            receiptId: 'r-cpr-002'
+            receiptId: 'r-853-chats'
         }
     ];
 
-    const CMD_ITEMS = [
-        { group: 'Instant Proof', icon: '🧾', title: 'Open $0.02 CPR Raw Receipt', sub: '52 + 11 messaging conversations ($1.34 spent)', action: () => openProofLightbox('r-cpr-002') },
-        { group: 'Instant Proof', icon: '⚡', title: 'Open 49.5× Cheaper Same-Account Proof', sub: '$9.91 → $0.20 per conversation ($1,623 spend)', action: () => openProofLightbox('r-49x-drop') },
-        { group: 'Instant Proof', icon: '📈', title: 'Open 12.67x Multi-Sale Day (8 Purchases)', sub: 'PKR 187.22 CPP • 4.34% CTR', action: () => openProofLightbox('r-roas-1267') },
-        { group: 'Instant Proof', icon: '🎯', title: 'Open 14.03x Broad Ad Set Proof', sub: '4 purchases @ PKR 253.49 CPP', action: () => openProofLightbox('r-roas-1403') },
-        { group: 'Instant Proof', icon: '🔥', title: 'Open 11.11% CTR AI Video Proof', sub: 'Early intraday creative engagement test', action: () => openProofLightbox('r-ctr-1111') },
-        { group: 'Instant Proof', icon: '💬', title: 'Open Unedited Client DM Receipt', sub: '"Everything is good Masha Allah"', action: () => openProofLightbox('r-dm-events') },
-        { group: 'Core Tools & Pages', icon: '🏛️', title: 'Forensic Proof Vault (All 16 Receipts + Voice Notes)', sub: 'testimonials.html', href: 'testimonials.html' },
-        { group: 'Core Tools & Pages', icon: '🩺', title: 'Free 2-Min Meta Ads Audit & PDF Report', sub: 'audit.html', href: 'audit.html' },
-        { group: 'Core Tools & Pages', icon: '🧮', title: '15-Input Real-Profit & COD ROAS Simulator', sub: 'simulator.html', href: 'simulator.html' },
-        { group: 'Core Tools & Pages', icon: '📊', title: 'Case Studies (5.2x, 12.4x, $0.15 SaaS)', sub: 'case-studies.html', href: 'case-studies.html' },
-        { group: 'Core Tools & Pages', icon: '💼', title: 'Services & Packages', sub: 'services.html', href: 'services.html' },
-        { group: 'Core Tools & Pages', icon: '📍', title: 'Meta Ads Expert in Karachi', sub: 'meta-ads-expert-karachi.html', href: 'meta-ads-expert-karachi.html' },
-        { group: 'Core Tools & Pages', icon: '🎬', title: 'Portfolio & Reels', sub: 'portfolio.html', href: 'portfolio.html' },
-        { group: 'Core Tools & Pages', icon: '🎓', title: 'Mentorship Program', sub: 'mentorship.html', href: 'mentorship.html' },
-        { group: 'Core Tools & Pages', icon: '👤', title: 'About Muhammad Affan Khan', sub: 'about.html', href: 'about.html' },
-        { group: 'Core Tools & Pages', icon: '📚', title: 'All 24 Performance Marketing Guides', sub: 'blog.html', href: 'blog.html' },
-        { group: 'Core Tools & Pages', icon: '📅', title: 'Contact / Book Discovery Call', sub: 'contact.html', href: 'contact.html' },
-        { group: 'Direct Action', icon: '💚', title: 'Chat on WhatsApp (03302617263)', sub: 'Fastest reply — discuss your ad account', href: 'https://wa.me/923302617263?text=Hi%20Affan!%20I%20checked%20your%20Proof%20Vault%20on%20affanrunsads.work%20and%20want%20to%20discuss%20Meta%20Ads.', external: true },
-        { group: 'Top Guides', icon: '📘', title: 'COD Return Rates Playbook (Pakistan)', sub: 'blog-cod-return-rates-pakistan.html', href: 'blog-cod-return-rates-pakistan.html' },
-        { group: 'Top Guides', icon: '🔧', title: 'Disabled / Restricted Ad Account Recovery', sub: 'blog-facebook-ad-account-disabled-restricted-pakistan.html', href: 'blog-facebook-ad-account-disabled-restricted-pakistan.html' },
-        { group: 'Top Guides', icon: '📡', title: 'Fix Low EMQ in Meta Pixel & CAPI', sub: 'blog-how-to-fix-event-match-quality-capi.html', href: 'blog-how-to-fix-event-match-quality-capi.html' },
-        { group: 'Top Guides', icon: '💰', title: 'Meta Ads Cost & Pricing in Pakistan', sub: 'blog-facebook-ads-cost-pricing-pakistan.html', href: 'blog-facebook-ads-cost-pricing-pakistan.html' },
-        { group: 'Top Guides', icon: '📉', title: 'Why Your Meta Ads ROAS Suddenly Dropped', sub: 'blog-why-meta-roas-dropped-troubleshooting.html', href: 'blog-why-meta-roas-dropped-troubleshooting.html' },
-        { group: 'Top Guides', icon: '🛍️', title: 'Meta Ads for Shopify & Clothing Brands PK', sub: 'blog-meta-ads-shopify-clothing-brands-pakistan.html', href: 'blog-meta-ads-shopify-clothing-brands-pakistan.html' },
-        { group: 'Top Guides', icon: '📲', title: 'WhatsApp Lead Ads for Karachi Local Niches', sub: 'blog-whatsapp-lead-ads-real-estate-clinics-karachi.html', href: 'blog-whatsapp-lead-ads-real-estate-clinics-karachi.html' }
-    ];
+    function getCmdItems() {
+        const pk = isPK();
+        return [
+            { group: 'Instant Proof', icon: '🏆', title: 'Open 853 Chats @ PKR 16.95 (Long-Term Proof)', sub: 'PKR 14,461.77 spent • Meta AI "Scale" insight', action: () => openProofLightbox('r-853-chats') },
+            { group: 'Instant Proof', icon: '🧾', title: pk ? 'Open PKR 5.6 CPR Raw Receipt' : 'Open $0.02 CPR Raw Receipt', sub: pk ? '52 + 11 messaging conversations (PKR 373 spent eq.)' : '52 + 11 messaging conversations ($1.34 spent)', action: () => openProofLightbox('r-cpr-002') },
+            { group: 'Instant Proof', icon: '⚡', title: 'Open 49.5× Cheaper Same-Account Proof', sub: pk ? 'PKR 2,755 → PKR 56 per chat (PKR 451K spend eq.)' : '$9.91 → $0.20 per conversation ($1,623 spend)', action: () => openProofLightbox('r-49x-drop') },
+            { group: 'Instant Proof', icon: '📈', title: 'Open 12.67x Multi-Sale Day (8 Purchases)', sub: 'PKR 187.22 CPP • 4.34% CTR', action: () => openProofLightbox('r-roas-1267') },
+            { group: 'Instant Proof', icon: '🎯', title: 'Open 14.03x Broad Ad Set Proof', sub: '4 purchases @ PKR 253.49 CPP', action: () => openProofLightbox('r-roas-1403') },
+            { group: 'Instant Proof', icon: '🍽️', title: 'Open 31.23x Menu Creative Test', sub: 'Early sample • PKR 172.92 spend', action: () => openProofLightbox('r-menu-3123') },
+            { group: 'Instant Proof', icon: '🔥', title: 'Open 11.11% CTR AI Video Proof', sub: 'Early intraday creative engagement test', action: () => openProofLightbox('r-ctr-1111') },
+            { group: 'Instant Proof', icon: '💬', title: 'Open Unedited Client DM Receipt', sub: '"Everything is good Masha Allah"', action: () => openProofLightbox('r-dm-events') },
+            { group: 'Core Tools & Pages', icon: '🏛️', title: 'Forensic Proof Vault (All 18 Receipts + 3 Voice Notes)', sub: 'testimonials.html', href: 'testimonials.html' },
+            { group: 'Core Tools & Pages', icon: '🩺', title: 'Free 2-Min Meta Ads Audit & PDF Report', sub: 'audit.html', href: 'audit.html' },
+            { group: 'Core Tools & Pages', icon: '🧮', title: '15-Input Real-Profit & COD ROAS Simulator', sub: 'simulator.html', href: 'simulator.html' },
+            { group: 'Core Tools & Pages', icon: '📊', title: pk ? 'Case Studies (5.2x, 12.4x, Rs 40 SaaS)' : 'Case Studies (5.2x, 12.4x, $0.15 SaaS)', sub: 'case-studies.html', href: 'case-studies.html' },
+            { group: 'Core Tools & Pages', icon: '💼', title: 'Services & Packages', sub: 'services.html', href: 'services.html' },
+            { group: 'Core Tools & Pages', icon: '📍', title: 'Meta Ads Expert in Karachi', sub: 'meta-ads-expert-karachi.html', href: 'meta-ads-expert-karachi.html' },
+            { group: 'Core Tools & Pages', icon: '🎬', title: 'Portfolio & Reels', sub: 'portfolio.html', href: 'portfolio.html' },
+            { group: 'Core Tools & Pages', icon: '🎓', title: 'Mentorship Program', sub: 'mentorship.html', href: 'mentorship.html' },
+            { group: 'Core Tools & Pages', icon: '👤', title: 'About Muhammad Affan Khan', sub: 'about.html', href: 'about.html' },
+            { group: 'Core Tools & Pages', icon: '📚', title: 'All 24 Performance Marketing Guides', sub: 'blog.html', href: 'blog.html' },
+            { group: 'Core Tools & Pages', icon: '📅', title: 'Contact / Book Discovery Call', sub: 'contact.html', href: 'contact.html' },
+            { group: 'Direct Action', icon: '💚', title: 'Chat on WhatsApp (03302617263)', sub: 'Fastest reply — discuss your ad account', href: 'https://wa.me/923302617263?text=Hi%20Affan!%20I%20checked%20your%20Proof%20Vault%20on%20affanrunsads.work%20and%20want%20to%20discuss%20Meta%20Ads.', external: true },
+            { group: 'Top Guides', icon: '📘', title: 'COD Return Rates Playbook (Pakistan)', sub: 'blog-cod-return-rates-pakistan.html', href: 'blog-cod-return-rates-pakistan.html' },
+            { group: 'Top Guides', icon: '🔧', title: 'Disabled / Restricted Ad Account Recovery', sub: 'blog-facebook-ad-account-disabled-restricted-pakistan.html', href: 'blog-facebook-ad-account-disabled-restricted-pakistan.html' },
+            { group: 'Top Guides', icon: '📡', title: 'Fix Low EMQ in Meta Pixel & CAPI', sub: 'blog-how-to-fix-event-match-quality-capi.html', href: 'blog-how-to-fix-event-match-quality-capi.html' },
+            { group: 'Top Guides', icon: '💰', title: 'Meta Ads Cost & Pricing in Pakistan', sub: 'blog-facebook-ads-cost-pricing-pakistan.html', href: 'blog-facebook-ads-cost-pricing-pakistan.html' },
+            { group: 'Top Guides', icon: '📉', title: 'Why Your Meta Ads ROAS Suddenly Dropped', sub: 'blog-why-meta-roas-dropped-troubleshooting.html', href: 'blog-why-meta-roas-dropped-troubleshooting.html' },
+            { group: 'Top Guides', icon: '🛍️', title: 'Meta Ads for Shopify & Clothing Brands PK', sub: 'blog-meta-ads-shopify-clothing-brands-pakistan.html', href: 'blog-meta-ads-shopify-clothing-brands-pakistan.html' },
+            { group: 'Top Guides', icon: '📲', title: 'WhatsApp Lead Ads for Karachi Local Niches', sub: 'blog-whatsapp-lead-ads-real-estate-clinics-karachi.html', href: 'blog-whatsapp-lead-ads-real-estate-clinics-karachi.html' }
+        ];
+    }
 
     let activeReceiptIdx = 0;
+    let activeVaultFilter = 'all';
+    let savedScrollY = 0;
+    let isScrollLocked = false;
 
     function esc(s) {
         return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -429,8 +533,28 @@
         return m + ':' + String(s).padStart(2, '0');
     }
 
+    // Bulletproof mobile + desktop background scroll lock for open dialogs
+    function lockPageScroll() {
+        if (isScrollLocked) return;
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        isScrollLocked = true;
+        document.documentElement.classList.add('modal-scroll-lock');
+        document.body.classList.add('modal-scroll-lock');
+        document.body.style.top = '-' + savedScrollY + 'px';
+    }
+
+    function unlockPageScrollIfClear() {
+        const anyOpen = document.querySelector('dialog.proof-dialog[open], dialog.cmd-dialog[open]');
+        if (anyOpen || !isScrollLocked) return;
+        isScrollLocked = false;
+        document.documentElement.classList.remove('modal-scroll-lock');
+        document.body.classList.remove('modal-scroll-lock');
+        document.body.style.top = '';
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+    }
+
     // ------------------------------------------------------------------
-    // 1. NATIVE <dialog> FORENSIC PROOF LIGHTBOX
+    // 1. NATIVE <dialog> FORENSIC PROOF LIGHTBOX (Body-locked + Mobile Sheet)
     // ------------------------------------------------------------------
     function ensureLightbox() {
         let dlg = document.getElementById('proofLightbox');
@@ -440,7 +564,12 @@
         dlg.className = 'proof-dialog';
         dlg.setAttribute('aria-label', 'Forensic Ad Account Proof Viewer');
         dlg.innerHTML = `
-            <div class="proof-dialog-card">
+            <div class="proof-dialog-card" id="proofDlgCard">
+                <div class="proof-dialog-topbar">
+                    <span class="proof-top-counter" id="proofDlgTopCounter">1 / ${RECEIPTS.length}</span>
+                    <span class="proof-top-hint">Scroll down for breakdown ↓</span>
+                    <button type="button" class="proof-top-close" id="proofDlgTopClose" aria-label="Close proof viewer">✕</button>
+                </div>
                 <button type="button" class="proof-dialog-close" id="proofDlgClose" aria-label="Close proof viewer">✕</button>
                 <div class="proof-dialog-media">
                     <img id="proofDlgImg" src="" alt="Verified Meta Ads campaign screenshot" loading="eager" decoding="sync">
@@ -472,7 +601,10 @@
         dlg.addEventListener('click', (e) => {
             if (e.target === dlg) dlg.close();
         });
+        dlg.addEventListener('close', unlockPageScrollIfClear);
+        dlg.addEventListener('cancel', () => setTimeout(unlockPageScrollIfClear, 0));
         dlg.querySelector('#proofDlgClose').addEventListener('click', () => dlg.close());
+        dlg.querySelector('#proofDlgTopClose').addEventListener('click', () => dlg.close());
         dlg.querySelector('#proofDlgPrev').addEventListener('click', () => stepReceipt(-1));
         dlg.querySelector('#proofDlgNext').addEventListener('click', () => stepReceipt(1));
         document.addEventListener('keydown', (e) => {
@@ -488,21 +620,35 @@
         const r = RECEIPTS[idx];
         if (!r) return;
         const dlg = ensureLightbox();
-        dlg.querySelector('#proofDlgImg').src = r.img;
-        dlg.querySelector('#proofDlgImg').alt = r.title + ' — Affan Runs Ads verified screenshot';
+        const title = pickCur(r.title);
+        const badge = pickCur(r.badge);
+        const summary = pickCur(r.summary);
+        const honesty = pickCur(r.honesty);
+        const counterTxt = (idx + 1) + ' / ' + RECEIPTS.length;
+
+        const img = dlg.querySelector('#proofDlgImg');
+        img.src = r.img;
+        img.alt = title + ' — Affan Runs Ads verified screenshot';
         const ctx = dlg.querySelector('#proofDlgCtx');
-        ctx.textContent = r.context + ' • ' + r.badge;
+        ctx.textContent = r.context + ' • ' + badge;
         ctx.className = 'proof-ctx-badge tone-' + r.contextTone;
-        dlg.querySelector('#proofDlgTitle').textContent = r.title;
-        dlg.querySelector('#proofDlgSummary').textContent = r.summary;
-        dlg.querySelector('#proofDlgCounter').textContent = (idx + 1) + ' / ' + RECEIPTS.length;
+        dlg.querySelector('#proofDlgTitle').textContent = title;
+        dlg.querySelector('#proofDlgSummary').textContent = summary;
+        dlg.querySelector('#proofDlgCounter').textContent = counterTxt;
+        dlg.querySelector('#proofDlgTopCounter').textContent = counterTxt + ' • ' + badge;
         dlg.querySelector('#proofDlgStats').innerHTML = r.stats.map(s => `
-            <div class="proof-stat-cell"><span>${esc(s[0])}</span><strong>${esc(s[1])}</strong></div>
+            <div class="proof-stat-cell"><span>${esc(pickCur(s[0]))}</span><strong>${esc(pickCur(s[1]))}</strong></div>
         `).join('');
         dlg.querySelector('#proofDlgWhy').textContent = r.why;
-        dlg.querySelector('#proofDlgHonesty').innerHTML = '<strong>Transparency Note:</strong> ' + esc(r.honesty);
-        const waText = `Hi Affan! I just inspected your receipt "${r.title}" (${r.badge}) on affanrunsads.work. Can you run a strategy like this for my brand?`;
+        dlg.querySelector('#proofDlgHonesty').innerHTML = '<strong>Transparency Note:</strong> ' + esc(honesty);
+        const waText = `Hi Affan! I just inspected your receipt "${title}" (${badge}) on affanrunsads.work. Can you run a strategy like this for my brand?`;
         dlg.querySelector('#proofDlgWa').href = 'https://wa.me/923302617263?text=' + encodeURIComponent(waText);
+
+        // Reset inner mobile scroll to top when switching receipts
+        const card = dlg.querySelector('#proofDlgCard');
+        if (card) card.scrollTop = 0;
+        const info = dlg.querySelector('.proof-dialog-info');
+        if (info) info.scrollTop = 0;
     }
 
     function openProofLightbox(receiptId) {
@@ -510,6 +656,7 @@
         activeReceiptIdx = idx >= 0 ? idx : 0;
         const dlg = ensureLightbox();
         renderReceiptInDialog(activeReceiptIdx);
+        lockPageScroll();
         if (typeof dlg.showModal === 'function') {
             if (!dlg.open) dlg.showModal();
         } else {
@@ -539,59 +686,69 @@
     // ------------------------------------------------------------------
     function buildReceiptCardHtml(r) {
         const toneLbl = r.contextTone === 'green' ? '✓ ' : (r.contextTone === 'amber' ? '◐ ' : '★ ');
+        const title = pickCur(r.title);
+        const badge = pickCur(r.badge);
+        const summary = pickCur(r.summary);
         return `
-        <article class="receipt-card" data-receipt-cat="${r.categories.join(' ')}" data-receipt="${r.id}" tabindex="0" role="button" aria-label="Inspect receipt: ${esc(r.title)}">
+        <article class="receipt-card" data-receipt-cat="${r.categories.join(' ')}" data-receipt="${r.id}" tabindex="0" role="button" aria-label="Inspect receipt: ${esc(title)}">
             <div class="receipt-card-top">
                 <span class="proof-ctx-badge tone-${r.contextTone}">${toneLbl}${esc(r.context)}</span>
-                <span class="receipt-kpi-chip">${esc(r.badge)}</span>
+                <span class="receipt-kpi-chip">${esc(badge)}</span>
             </div>
             <div class="receipt-img-wrap">
-                <img src="${r.img}" alt="${esc(r.title)} — Affan Runs Ads verified screenshot" loading="lazy" decoding="async">
+                <img src="${r.img}" alt="${esc(title)} — Affan Runs Ads verified screenshot" loading="lazy" decoding="async">
                 <div class="receipt-zoom-hint">🔍 Inspect Full Breakdown</div>
             </div>
             <div class="receipt-card-body">
-                <h3>${esc(r.title)}</h3>
-                <p>${esc(r.summary)}</p>
+                <h3>${esc(title)}</h3>
+                <p>${esc(summary)}</p>
                 <div class="receipt-mini-metrics">
-                    <span><strong>${esc(r.stats[0][1])}</strong> ${esc(r.stats[0][0])}</span>
-                    <span><strong>${esc(r.stats[1][1])}</strong> ${esc(r.stats[1][0])}</span>
+                    <span><strong>${esc(pickCur(r.stats[0][1]))}</strong> ${esc(pickCur(r.stats[0][0]))}</span>
+                    <span><strong>${esc(pickCur(r.stats[1][1]))}</strong> ${esc(pickCur(r.stats[1][0]))}</span>
                 </div>
             </div>
         </article>`;
     }
 
-    function initProofVaultGrid() {
+    function applyVaultFilter(cat) {
+        activeVaultFilter = cat;
+        const fullGrid = document.getElementById('proofVaultGrid');
+        if (!fullGrid) return;
+        const countEl = document.getElementById('proofVaultCount');
+        let shown = 0;
+        fullGrid.querySelectorAll('.receipt-card').forEach(card => {
+            const match = cat === 'all' || (card.dataset.receiptCat || '').split(' ').includes(cat);
+            card.style.display = match ? '' : 'none';
+            if (match) shown++;
+        });
+        if (countEl) countEl.textContent = `Showing ${shown} of ${RECEIPTS.length} real receipts`;
+    }
+
+    function renderProofGrids() {
         const fullGrid = document.getElementById('proofVaultGrid');
         if (fullGrid) {
             fullGrid.innerHTML = RECEIPTS.map(buildReceiptCardHtml).join('');
-            const filterBtns = document.querySelectorAll('[data-proof-filter]');
-            const countEl = document.getElementById('proofVaultCount');
-            const applyFilter = (cat) => {
-                let shown = 0;
-                fullGrid.querySelectorAll('.receipt-card').forEach(card => {
-                    const match = cat === 'all' || (card.dataset.receiptCat || '').split(' ').includes(cat);
-                    card.style.display = match ? '' : 'none';
-                    if (match) shown++;
-                });
-                if (countEl) countEl.textContent = `Showing ${shown} of ${RECEIPTS.length} real receipts`;
-            };
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    applyFilter(btn.dataset.proofFilter);
-                });
-            });
-            applyFilter('all');
+            applyVaultFilter(activeVaultFilter);
         }
 
         const previewGrid = document.getElementById('homeProofPreviewGrid');
         if (previewGrid) {
-            const picks = ['r-49x-drop', 'r-cpr-002', 'r-roas-1267', 'r-11-sales', 'r-roas-1403', 'r-dm-events'];
+            const picks = ['r-853-chats', 'r-49x-drop', 'r-cpr-002', 'r-roas-1267', 'r-11-sales', 'r-roas-1403'];
             previewGrid.innerHTML = picks.map(id => RECEIPTS.find(r => r.id === id)).filter(Boolean).map(buildReceiptCardHtml).join('');
         }
+    }
 
-        // Keyboard Enter/Space on receipt cards
+    function initProofVaultGrid() {
+        renderProofGrids();
+        const filterBtns = document.querySelectorAll('[data-proof-filter]');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyVaultFilter(btn.dataset.proofFilter);
+            });
+        });
+
         document.addEventListener('keydown', (e) => {
             if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('receipt-card')) {
                 e.preventDefault();
@@ -603,8 +760,11 @@
     // ------------------------------------------------------------------
     // 3. WHATSAPP-STYLE CUSTOM AUDIO WAVEFORM PLAYERS
     // ------------------------------------------------------------------
-    const WAVE_PATTERN_A = [28, 46, 72, 58, 92, 65, 38, 84, 96, 52, 74, 42, 66, 90, 56, 34, 78, 95, 62, 48, 80, 70, 36, 86, 60, 44, 76, 88, 50, 32, 68, 54, 40, 62, 30, 22];
-    const WAVE_PATTERN_B = [22, 36, 62, 84, 48, 70, 96, 54, 40, 78, 64, 88, 44, 30, 72, 92, 58, 38, 82, 68, 94, 52, 34, 76, 60, 86, 46, 32, 66, 80, 42, 56, 74, 48, 28, 20];
+    const WAVE_PATTERNS = [
+        [28, 46, 72, 58, 92, 65, 38, 84, 96, 52, 74, 42, 66, 90, 56, 34, 78, 95, 62, 48, 80, 70, 36, 86, 60, 44, 76, 88, 50, 32, 68, 54, 40, 62, 30, 22],
+        [22, 36, 62, 84, 48, 70, 96, 54, 40, 78, 64, 88, 44, 30, 72, 92, 58, 38, 82, 68, 94, 52, 34, 76, 60, 86, 46, 32, 66, 80, 42, 56, 74, 48, 28, 20],
+        [34, 62, 44, 88, 72, 50, 94, 66, 38, 82, 90, 48, 76, 58, 30, 86, 68, 96, 42, 64, 78, 54, 92, 36, 70, 84, 46, 60, 88, 52, 40, 74, 56, 32, 48, 26]
+    ];
     let activeAudio = null;
 
     function initVoicePlayers() {
@@ -612,19 +772,22 @@
             const src = el.dataset.src;
             const title = el.dataset.title || `Client Voice Review #${pIdx + 1}`;
             const sub = el.dataset.sub || 'Unedited WhatsApp audio review';
+            const quote = el.dataset.quote || '';
+            const badgeLbl = el.dataset.badge || '🎙 Verified Audio';
             const fallbackDur = parseFloat(el.dataset.duration || '0');
-            const barsData = pIdx % 2 === 0 ? WAVE_PATTERN_A : WAVE_PATTERN_B;
+            const barsData = WAVE_PATTERNS[pIdx % WAVE_PATTERNS.length];
 
             const audio = new Audio(src);
             audio.preload = 'metadata';
 
             el.innerHTML = `
                 <div class="vp-top">
-                    <span class="vp-badge">🎙 Verified Audio</span>
+                    <span class="vp-badge">${esc(badgeLbl)}</span>
                     <span class="vp-time"><span class="vp-cur">0:00</span> / <span class="vp-dur">${fmtTime(fallbackDur)}</span></span>
                 </div>
                 <div class="vp-title">${esc(title)}</div>
                 <div class="vp-sub">${esc(sub)}</div>
+                ${quote ? `<blockquote class="vp-quote">${esc(quote)}</blockquote>` : ''}
                 <div class="vp-controls">
                     <button type="button" class="vp-play" aria-label="Play ${esc(title)}">▶</button>
                     <div class="vp-wave" role="slider" tabindex="0" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -707,16 +870,16 @@
             });
         });
 
-        // Hero mini voice-review shortcut pill
+        // Hero mini voice-review shortcut pill scrolls to the featured raw player
         const miniVoice = document.getElementById('heroMiniVoiceBtn');
         if (miniVoice) {
             miniVoice.addEventListener('click', () => {
-                const firstPlayer = document.querySelector('.voice-player');
-                if (firstPlayer) {
-                    firstPlayer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const targetPlayer = document.querySelector('.voice-player.is-raw-featured') || document.querySelector('.voice-player');
+                if (targetPlayer) {
+                    targetPlayer.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     setTimeout(() => {
-                        const pb = firstPlayer.querySelector('.vp-play');
-                        if (pb && !firstPlayer.classList.contains('is-playing')) pb.click();
+                        const pb = targetPlayer.querySelector('.vp-play');
+                        if (pb && !targetPlayer.classList.contains('is-playing')) pb.click();
                     }, 480);
                 } else {
                     window.location.href = 'testimonials.html#voice-reviews';
@@ -728,11 +891,13 @@
     // ------------------------------------------------------------------
     // 4. INTERACTIVE "BEFORE VS. AFFAN" TURNAROUND COMPARISON SLIDER
     // ------------------------------------------------------------------
+    let turnaroundRenderFn = null;
+
     function initTurnaroundLab() {
         const host = document.getElementById('turnaroundLab');
         if (!host) return;
         let current = 0;
-        let split = 52;
+        let split = 50;
 
         const render = () => {
             const c = TURNAROUND_CASES[current];
@@ -745,21 +910,21 @@
                 <div class="tl-stage" id="tlStage" style="--split:${split}%;">
                     <div class="tl-side tl-after">
                         <span class="tl-pill tl-pill-good">✓ ${esc(c.afterTitle)}</span>
-                        <div class="tl-big tl-good">${esc(c.afterStat)}</div>
-                        <div class="tl-sub">${esc(c.afterSub)}</div>
-                        <ul>${c.afterBullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+                        <div class="tl-big tl-good">${esc(pickCur(c.afterStat))}</div>
+                        <div class="tl-sub">${esc(pickCur(c.afterSub))}</div>
+                        <ul>${c.afterBullets.map(b => `<li>${esc(pickCur(b))}</li>`).join('')}</ul>
                     </div>
                     <div class="tl-side tl-before" id="tlBeforeClip">
                         <span class="tl-pill tl-pill-bad">✕ ${esc(c.beforeTitle)}</span>
-                        <div class="tl-big tl-bad">${esc(c.beforeStat)}</div>
-                        <div class="tl-sub">${esc(c.beforeSub)}</div>
-                        <ul>${c.beforeBullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+                        <div class="tl-big tl-bad">${esc(pickCur(c.beforeStat))}</div>
+                        <div class="tl-sub">${esc(pickCur(c.beforeSub))}</div>
+                        <ul>${c.beforeBullets.map(b => `<li>${esc(pickCur(b))}</li>`).join('')}</ul>
                     </div>
                     <div class="tl-handle" aria-hidden="true"><span>⇄</span></div>
                     <input type="range" id="tlRange" class="tl-range" min="15" max="85" value="${split}" aria-label="Drag to compare before and after Affan Runs Ads">
                 </div>
                 <div class="tl-footer">
-                    <span class="tl-meta">${esc(c.label)}</span>
+                    <span class="tl-meta">${esc(pickCur(c.label))}</span>
                     <span class="tl-delta">${esc(c.delta)}</span>
                     <button type="button" class="btn btn-primary" data-receipt="${c.receiptId}" style="width:auto;padding:0.6rem 1.15rem;font-size:0.84rem;">🔍 Inspect Raw Screenshot</button>
                 </div>
@@ -781,6 +946,7 @@
             });
         };
 
+        turnaroundRenderFn = render;
         render();
     }
 
@@ -811,7 +977,7 @@
             dlg.innerHTML = `
                 <div class="cmd-box">
                     <div class="cmd-head">
-                        <input type="search" id="cmdInput" placeholder="Search proof, $0.02 CPR, COD, Karachi, audit, voice notes..." autocomplete="off">
+                        <input type="search" id="cmdInput" placeholder="Search proof, 853 chats, PKR, COD, Karachi, audit..." autocomplete="off">
                         <button type="button" id="cmdCloseBtn" aria-label="Close search">ESC</button>
                     </div>
                     <div class="cmd-list" id="cmdList"></div>
@@ -819,6 +985,8 @@
             `;
             document.body.appendChild(dlg);
             dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+            dlg.addEventListener('close', unlockPageScrollIfClear);
+            dlg.addEventListener('cancel', () => setTimeout(unlockPageScrollIfClear, 0));
             dlg.querySelector('#cmdCloseBtn').addEventListener('click', () => dlg.close());
             dlg.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
@@ -834,9 +1002,10 @@
 
         const renderList = (q) => {
             const term = (q || '').trim().toLowerCase();
-            const filtered = CMD_ITEMS.filter(it => !term || (it.title + ' ' + it.sub + ' ' + it.group).toLowerCase().includes(term));
+            const items = getCmdItems();
+            const filtered = items.filter(it => !term || (it.title + ' ' + it.sub + ' ' + it.group).toLowerCase().includes(term));
             if (filtered.length === 0) {
-                list.innerHTML = `<div class="cmd-empty">No matches found — try "$0.02", "ROAS", "COD", or "Audit".</div>`;
+                list.innerHTML = `<div class="cmd-empty">No matches found — try "853", "PKR", "ROAS", "COD", or "Audit".</div>`;
                 return;
             }
             let lastGroup = '';
@@ -868,6 +1037,7 @@
         function openCmd() {
             input.value = '';
             renderList('');
+            lockPageScroll();
             if (typeof dlg.showModal === 'function') {
                 if (!dlg.open) dlg.showModal();
             } else {
@@ -884,6 +1054,16 @@
             }
         });
     }
+
+    // Re-render ALL dynamic proof views live when user toggles PKR <-> USD
+    window.addEventListener('affan:countrychange', () => {
+        renderProofGrids();
+        if (turnaroundRenderFn) turnaroundRenderFn();
+        const dlg = document.getElementById('proofLightbox');
+        if (dlg && dlg.open) {
+            renderReceiptInDialog(activeReceiptIdx);
+        }
+    });
 
     // Boot cleanly once DOM is ready
     const boot = () => {

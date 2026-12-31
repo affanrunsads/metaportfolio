@@ -38,7 +38,7 @@ For the full single-file knowledge base (including services, case studies, FAQs,
 - [Campaign Simulator & ROAS Planner](https://affanrunsads.work/simulator.html): Interactive ROI, breakeven ROAS, and net profit modeling across Meta, Google, and TikTok Ads.
 - [Mentorship Program](https://affanrunsads.work/mentorship.html): Hands-on 8–12 week paid ads training with live client account experience and FAQs.
 - [Portfolio & Reels](https://affanrunsads.work/portfolio.html): Video breakdowns, client reviews, and campaign reels.
-- [Forensic Proof Vault (16 Raw Receipts & 2 Voice Notes)](https://affanrunsads.work/testimonials.html): Filterable proof vault featuring 16 unedited Meta Ads Manager & client DM screenshots with transparent spend/window labels (including same-account $9.91 → $0.20 CPR proof and explicitly labeled early intraday snapshots) plus 2 unedited WhatsApp client voice reviews (0:22 & 0:46).
+- [Forensic Proof Vault (18 Raw Receipts & 3 Voice Notes)](https://affanrunsads.work/testimonials.html): Filterable proof vault featuring 18 unedited Meta Ads Manager & client DM screenshots with transparent spend/window labels (including 853 messaging conversations @ PKR 16.95 across PKR 14,461.77 spend flagged by Meta AI to scale, same-account $9.91 → $0.20 CPR proof, and explicitly labeled early intraday snapshots) plus 3 unedited WhatsApp client voice reviews (2:11 returning-client update showing 2× lead quality, 0:46 & 0:22).
 - [Performance Marketing Blog](https://affanrunsads.work/blog.html): Practical playbooks on Meta Ads scaling, creative testing, CAPI, and Pakistani COD e-commerce.
 - [Contact](https://affanrunsads.work/contact.html): Project inquiries and discovery call scheduling.
 

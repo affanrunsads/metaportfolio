@@ -3680,9 +3680,14 @@ footer {
     grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
     gap: 1.35rem;
 }
-@media (min-width: 1200px) {
+@media (min-width: 1120px) {
     #proofVaultGrid.proof-vault-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 639px) {
+    .proof-vault-grid {
+        grid-template-columns: 1fr;
     }
 }
 .receipt-card {
@@ -3807,19 +3812,33 @@ footer {
     font-size: 0.82rem;
 }
 
-/* Native <dialog> Forensic Proof Lightbox */
+/* Background Scroll Lock when Lightbox / Command Palette is open */
+html.modal-scroll-lock,
+body.modal-scroll-lock {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+}
+body.modal-scroll-lock {
+    position: fixed;
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+
+/* Native <dialog> Forensic Proof Lightbox — Desktop split + Mobile scrollable sheet */
 dialog.proof-dialog {
     margin: auto;
     border: none;
     background: transparent;
-    max-width: 980px;
+    max-width: 1020px;
     width: calc(100% - 1.5rem);
     max-height: 92vh;
     padding: 0;
     overflow: visible;
+    overscroll-behavior: contain;
 }
 dialog.proof-dialog::backdrop {
-    background: rgba(5, 5, 8, 0.84);
+    background: rgba(5, 5, 8, 0.88);
     backdrop-filter: blur(6px);
 }
 .proof-dialog-card {
@@ -3832,9 +3851,116 @@ dialog.proof-dialog::backdrop {
     overflow: hidden;
     max-height: 90vh;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    overscroll-behavior: contain;
+}
+.proof-dialog-topbar {
+    display: none;
 }
 @media (min-width: 820px) {
     .proof-dialog-card { grid-template-columns: 1.05fr 0.95fr; }
+}
+@media (max-width: 819px) {
+    dialog.proof-dialog {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 0;
+    }
+    dialog.proof-dialog::backdrop {
+        background: rgba(5, 5, 8, 0.96);
+    }
+    .proof-dialog-card {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        border-top: 2px solid var(--gold);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+    }
+    .proof-dialog-close {
+        display: none;
+    }
+    .proof-dialog-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: calc(0.65rem + env(safe-area-inset-top)) 0.85rem 0.65rem;
+        background: var(--black-light);
+        border-bottom: 1px solid var(--border-color);
+        flex-shrink: 0;
+    }
+    .proof-top-counter {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--gold-text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .proof-top-hint {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+    .proof-top-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        background: var(--surface-card);
+        color: var(--gold-text);
+        font-size: 1rem;
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .proof-dialog-media {
+        flex: 0 0 auto;
+        min-height: 0;
+        max-height: none;
+        padding: 0.75rem 0.75rem 0.65rem;
+        gap: 0.6rem;
+    }
+    .proof-dialog-media img {
+        flex: none;
+        height: auto;
+        min-height: 0;
+        max-height: 46dvh;
+        width: 100%;
+        object-fit: contain;
+    }
+    .proof-dialog-info {
+        flex: 0 0 auto;
+        max-height: none;
+        overflow: visible;
+        padding: 1rem 1rem calc(2rem + env(safe-area-inset-bottom));
+        gap: 0.85rem;
+    }
+    .proof-dialog-info h3 {
+        padding-right: 0;
+        font-size: 1.24rem;
+    }
+    .proof-nav-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.95rem;
+    }
+    .proof-dlg-stats {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 .proof-dialog-close {
     position: absolute;
@@ -3895,6 +4021,7 @@ dialog.proof-dialog::backdrop {
 .proof-dialog-info {
     padding: 1.5rem 1.45rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     max-height: 88vh;
     display: flex;
     flex-direction: column;
@@ -4010,10 +4137,30 @@ dialog.proof-dialog::backdrop {
     color: var(--text-color);
     margin-bottom: 0.15rem;
 }
+.voice-player.is-raw-featured {
+    border: 1.5px solid var(--gold);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), var(--surface-card) 60%);
+}
+@media (min-width: 768px) {
+    .voice-player.is-raw-featured {
+        grid-column: 1 / -1;
+    }
+}
+.vp-quote {
+    margin: 0 0 0.95rem;
+    padding: 0.65rem 0.85rem;
+    border-left: 3px solid var(--gold);
+    background: var(--surface-inset);
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text-sub);
+}
 .vp-sub {
     font-size: 0.82rem;
     color: var(--text-muted);
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
 }
 .vp-controls {
     display: flex;
@@ -4402,6 +4549,51 @@ dialog.cmd-dialog::backdrop {
     dialog.proof-dialog, dialog.cmd-dialog, .cmd-trigger-btn { display: none !important; }
 }
 
+/* Final Mobile Lightbox & Command Palette Cascade Guarantee (wins over desktop defaults) */
+@media (max-width: 819px) {
+    .proof-dialog-media {
+        flex: 0 0 auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        padding: 0.7rem 0.75rem 0.6rem !important;
+        gap: 0.55rem !important;
+        overflow: visible !important;
+    }
+    .proof-dialog-media img {
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 44dvh !important;
+        width: 100% !important;
+        object-fit: contain !important;
+    }
+    .proof-dialog-info {
+        flex: 0 0 auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0.95rem 1rem calc(2.25rem + env(safe-area-inset-bottom)) !important;
+    }
+    .proof-dialog-card {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain !important;
+        touch-action: pan-y !important;
+    }
+    dialog.cmd-dialog {
+        margin: 4dvh auto auto;
+        width: calc(100% - 1rem);
+    }
+    .cmd-list {
+        max-height: 62dvh;
+        overscroll-behavior: contain;
+    }
+}
+@media (max-width: 390px) {
+    .proof-top-hint { display: none; }
+    .proof-dlg-stats { grid-template-columns: 1fr; }
+}
+
 /* V3 Polish Rules — Hero Balance, Proof Hint, Case Actions, Bridge & Static LLM Proof Index */
 @media (min-width: 1024px) {
     .home-page .hero {
@@ -4478,11 +4670,55 @@ dialog.cmd-dialog::backdrop {
 }
 @media (max-width: 767px) {
     .home-page .hero-receipt-stage .profile-image-wrapper {
-        width: 152px;
-        height: 152px;
+        width: 148px;
+        height: 148px;
     }
     .home-page .hero-receipt-stage {
-        gap: 0.9rem;
+        gap: 0.85rem;
+    }
+    .home-page .hero-buttons {
+        width: 100%;
+    }
+    .home-page .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .home-page .hero-voice-pill {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.78rem;
+    }
+    .proof-vault-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .proof-vault-toolbar .reels-filter {
+        justify-content: center;
+        gap: 0.45rem;
+    }
+    .proof-vault-toolbar .filter-btn {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.78rem;
+    }
+    .proof-table-wrap::before {
+        content: '← Swipe table horizontally →';
+        display: block;
+        text-align: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--gold-text);
+        padding: 0.45rem 0.5rem;
+        border-bottom: 1px solid var(--border-color-light);
+        background: var(--surface-inset);
+    }
+    .tl-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .tl-footer .btn {
+        width: 100% !important;
     }
     .back-to-top {
         bottom: 4.15rem;
@@ -4492,7 +4728,7 @@ dialog.cmd-dialog::backdrop {
         font-size: 0.9rem;
     }
     .voice-player {
-        padding-right: 1rem;
+        padding: 1.15rem 1rem;
     }
 }
 .stats-bar-hint {
